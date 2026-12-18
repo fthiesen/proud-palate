@@ -6,9 +6,18 @@
   const closeBtn = menu.querySelector('.menu__close');
 
   // ---- Animated logo: play once on load, replay on hover
-  const play = svg => { svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); };
+  // The falling letters start above the top of the page, pass the menu and land in the plate.
+  const setDrop = svg => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const unit = r.width / 728;                       // px per logo unit (viewBox width 728)
+    const drop = (r.top + r.height * 0.55 + 80) / unit; // from ~80px above the viewport
+    svg.style.setProperty('--drop', drop.toFixed(0) + 'px');
+    svg.style.setProperty('--drop-t', Math.min(1.1, (r.top + 80) / 900).toFixed(2) + 's');
+  };
+  const play = svg => { setDrop(svg); svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); };
   document.querySelectorAll('.pp-logo').forEach(svg => {
-    play(svg);
+    requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));
   });
 
