@@ -435,5 +435,5 @@ main { margin-left: 0; }
   .panel--full::after { background: linear-gradient(180deg, rgba(26,6,16,.45) 0%, rgba(26,6,16,.1) 35%, rgba(26,6,16,.1) 55%, rgba(26,6,16,.65) 100%); }
 }
 /* Hero: steak v2 (white background, whole plate), pushed right and slightly up */
-.food--steak .food { width: 64vw; height: auto; right: -3vw; top: -7vh; mix-blend-mode: multiply; }
-@media (max-width: 760px) { .food--steak .food { width: 112vw; right: -22vw; top: 22vh; } }
+.food--steak .food { width: 96vw; height: auto; right: -18vw; top: -15vh; mix-blend-mode: multiply; }
+@media (max-width: 760px) { .food--steak .food { width: 140vw; right: -34vw; top: 16vh; } }
