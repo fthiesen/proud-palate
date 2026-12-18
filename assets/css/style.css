@@ -44,7 +44,7 @@ a { color: inherit; text-decoration: none; }
 .arrow {
   display: inline-block;
   width: 1.45em; height: .58em;
-  vertical-align: .1em;
+  vertical-align: -.02em;
   margin-left: .12em;
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20H95'/%3E%3Cpath d='M74 4c5 9 11 14 22 16-11 2-17 7-22 16'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -244,7 +244,7 @@ main { margin-left: 0; }
 .footer {
   position: relative; z-index: 3;
   background: var(--cream);
-  padding: 12vh var(--gutter-r) 22vh var(--gutter);
+  padding: 12vh var(--gutter-r) 6vh var(--gutter);
   color: var(--wine);
 }
 .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 5vw; }
@@ -363,14 +363,14 @@ main { margin-left: 0; }
 }
 .panel.is-in .food { opacity: 1; transform: none; }
 /* steak bleeds off the top and the right, like the eggs on ju.st */
-.food--steak .food { width: 66vw; right: -10vw; top: -16vh; }
-.food--mealprep .food { height: 96vh; width: auto; right: 3vw; top: 2vh; }
-.food--dinner .food { width: 46vw; right: -4vw; top: 42%; translate: 0 -50%; }
+.food--steak .food { width: 62vw; right: -9vw; top: -14vh; }
+.food--mealprep .food { height: 80vh; width: auto; right: 3vw; top: 9vh; }
+.food--dinner .food { width: 44vw; right: 0; top: 40%; translate: 0 -50%; }
 .food--board .food { width: 46vw; right: 0; top: 0; }
 /* quiches bleed off the left; text moves to the right */
 .panel--flip { align-items: flex-end; text-align: left; }
 .panel--flip > .panel__kicker, .panel--flip > .panel__title { width: 36vw; }
-.food--quiche .food { height: 100vh; width: auto; left: -30vw; top: 0; }
+.food--quiche .food { height: 100vh; width: auto; left: -46vw; top: 0; }
 @media (max-width: 800px) {
   .panel--food { justify-content: space-between; }
   .panel--food .panel__title { font-size: clamp(40px, 12vw, 64px); }
@@ -415,4 +415,17 @@ main { margin-left: 0; }
   .doodle-row { margin-bottom: var(--m); }
   .footer__base { flex-direction: column; justify-content: center; text-align: center; gap: 0; line-height: 1.45; margin-top: calc(2 * var(--m)); padding-top: var(--m); font-size: 15px; }
   .menu__logo { display: none; }
+}
+
+/* Balanced headlines */
+.panel__title, .statement__text, .quote blockquote, .split__title, .contact__title, .footer__tag { text-wrap: balance; }
+.nw { white-space: nowrap; }
+.panel--food .panel__title { font-size: clamp(40px, 4.2vw, 80px); max-width: none; }
+.panel--flip > .panel__kicker, .panel--flip > .panel__title { width: 48vw; max-width: 48vw; }
+
+@media (max-width: 800px) {
+  .panel--food .panel__title { font-size: clamp(28px, 7.8vw, 44px); }
+  .nw { white-space: normal; }
+  .panel--flip > .panel__kicker, .panel--flip > .panel__title { width: auto; max-width: none; }
+  .food--quiche .food { height: 42vh; left: -34vw; top: 21vh; }
 }
