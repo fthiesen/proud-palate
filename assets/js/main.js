@@ -5,17 +5,65 @@
   const menu = document.getElementById('menu');
   const closeBtn = menu.querySelector('.menu__close');
 
-  // ---- Animated logo: play once on load, replay on hover
-  // The falling letters start above the top of the page, pass the menu and land in the plate.
-  const setDrop = svg => {
+  // ---- Animated logo (same idea as the "Proud Palate – logo animation" design):
+  // the letters of PALATE fall from the top of the page, hit the rim of the bowl,
+  // slide along its curve like food, then settle into their places in the logo.
+  const BOWL = { cx: 454, cy: 238 };   // centre of the bowl arc in logo units
+  const LETTERS = [ // x of the fall, y where it hits the rim, point where it leaves the rim, final pose
+    { c: 'pp-f0', x: 194.0, hitY: 299.0, out: [223.6, 348.3], end: [255.4, 349.99], r: [-30, 74.9, 60.3, 45],  delay: 1.02, hitAt: .714, outAt: .80,  dur: 1.2 },
+    { c: 'pp-f1', x: 189.3, hitY: 279.8, out: [263.3, 426.3], end: [307.97, 445.06], r: [140, 81, 45.4, -95], delay: 0.80, hitAt: .586, outAt: .757, dur: 1.3 },
+    { c: 'pp-f2', x: 187.0, hitY: 251.1, out: [387.5, 495.3], end: [432.93, 388.0], r: [-120, 79, 18.6, 38],  delay: 0.55, hitAt: .457, outAt: .686, dur: 1.15 },
+    { c: 'pp-f3', x: 720.5, hitY: 257.5, out: [555.1, 484.7], end: [511.67, 459.54], r: [-150, -85.7, -24.6, -24], delay: 0.62, hitAt: .50, outAt: .757, dur: 1.25 },
+    { c: 'pp-f4', x: 717.9, hitY: 279.4, out: [629.1, 433.6], end: [556.16, 375.88], r: [60, -78.1, -46, -40], delay: 0.90, hitAt: .571, outAt: .714, dur: 1.15 },
+    { c: 'pp-f5', x: 712.9, hitY: 303.4, out: [684.4, 350.9], end: [654.0, 353.89], r: [-80, -75.1, -48.1, -15], delay: 1.10, hitAt: .714, outAt: .80, dur: 1.3 },
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animateLetters = svg => {
     const r = svg.getBoundingClientRect();
     if (!r.width) return;
-    const unit = r.width / 728;                       // px per logo unit (viewBox width 728)
-    const drop = (r.top + r.height * 0.55 + 80) / unit; // from ~80px above the viewport
-    svg.style.setProperty('--drop', drop.toFixed(0) + 'px');
-    svg.style.setProperty('--drop-t', Math.min(1.1, (r.top + 80) / 900).toFixed(2) + 's');
+    const unit = r.width / 728;                     // screen px per logo unit
+    const topY = 80 - (r.top + 90) / unit;          // ~90px above the top of the page, in logo units
+    const g = 2600 / unit;                          // gravity, in logo units per s²
+    LETTERS.forEach(L => {
+      const el = svg.querySelector('.' + L.c);
+      if (!el) return;
+      el.getAnimations().forEach(a => a.cancel());
+      if (reduce) return;
+      const y0 = Math.min(topY, L.hitY - 160);
+      const tFall = Math.sqrt(2 * (L.hitY - y0) / g);
+      const tSlide = (L.outAt - L.hitAt) * L.dur;
+      const tSettle = (1 - L.outAt) * L.dur;
+      const total = tFall + tSlide + tSettle;
+      const hx = L.x, hy = L.hitY;
+      const a0 = Math.atan2(hy - BOWL.cy, hx - BOWL.cx), a1 = Math.atan2(L.out[1] - BOWL.cy, L.out[0] - BOWL.cx);
+      const r0 = Math.hypot(hx - BOWL.cx, hy - BOWL.cy), r1 = Math.hypot(L.out[0] - BOWL.cx, L.out[1] - BOWL.cy);
+      const frames = [];
+      const push = (t, x, y, rot) => frames.push({ offset: Math.min(1, t / total), transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)` });
+      const N1 = 24, N2 = 18, N3 = 18;
+      for (let i = 0; i < N1; i++) { // free fall (gravity), spinning
+        const u = i / N1, t = u * tFall;
+        push(t, hx, y0 + 0.5 * g * t * t, lerp(L.r[0], L.r[1], u * u));
+      }
+      for (let i = 0; i < N2; i++) { // slide along the rim of the bowl, losing speed
+        const u = i / N2, e = 1 - (1 - u) * (1 - u);
+        const a = lerp(a0, a1, e), rad = lerp(r0, r1, e);
+        push(tFall + u * tSlide, BOWL.cx + rad * Math.cos(a), BOWL.cy + rad * Math.sin(a), lerp(L.r[1], L.r[2], e));
+      }
+      for (let i = 0; i <= N3; i++) { // ease into its place in the logo
+        const u = i / N3, e = 1 - Math.pow(1 - u, 3.2);
+        push(tFall + tSlide + u * tSettle * 1.6, lerp(L.out[0], L.end[0], e), lerp(L.out[1], L.end[1], e), lerp(L.r[2], L.r[3], e));
+      }
+      const totalMs = (tFall + tSlide + tSettle * 1.6) * 1000;
+      frames.forEach(f => { f.offset = Math.min(1, f.offset * total * 1000 / totalMs); });
+      frames[frames.length - 1].offset = 1;
+      frames[0].opacity = 0; frames[2].opacity = 1;
+      frames.forEach((f, i) => { if (i > 2) f.opacity = 1; });
+      frames[1].opacity = 0.5;
+      el.animate(frames, { duration: totalMs, delay: L.delay * 1000, easing: 'linear', fill: 'both' });
+    });
   };
-  const play = svg => { setDrop(svg); svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); };
+  const play = svg => { svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); animateLetters(svg); };
   document.querySelectorAll('.pp-logo').forEach(svg => {
     requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));
