@@ -635,3 +635,4 @@ svg.arrow, svg.arrow-down {
 @keyframes hero-up { from { translate: 0 28px; filter: opacity(0); } to { translate: 0 0; filter: none; } }
 @keyframes hero-title { from { translate: 0 60px; clip-path: inset(0 0 100% 0); } to { translate: 0 0; clip-path: inset(0 0 -20% 0); } }
 @keyframes hero-arrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
+.contact__intro--more { margin-top: 1em; }
