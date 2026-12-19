@@ -2,7 +2,7 @@
    Palette: wine + yellow lead; green only as an occasional accent, never next to yellow */
 :root {
   --wine: #500330;
-  --wine-bright: #7a3358;
+  --wine-bright: #891c56;
   --yellow: #fdb813;
   --green: #0c4426;
   --green-bright: #016f55;
@@ -577,3 +577,12 @@ svg.arrow, svg.arrow-down {
 .strip__set li { position: relative; }
 .strip__set li::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(26,6,16,.38) 100%); }
+/* testimonials: two centred columns inside the margins; arrow above the second column, right-aligned */
+.quotes { overflow: hidden; padding-top: calc(clamp(28px, 3.4vw, 60px) * .58 + 5vh); }
+.quotes__item { flex: 0 0 calc((100% - 8vw) / 2); }
+.quotes__next { left: auto !important; right: 0; top: 0 !important; transition: none; }
+@media (max-width: 760px) {
+  .quotes { padding-top: 0; }
+  .quotes__item { flex: 0 0 100%; }
+}
+.quotes__next { padding-right: 0; }

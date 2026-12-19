@@ -156,13 +156,7 @@
       const left = it.getBoundingClientRect().left;
       return Math.max(...[...r.getClientRects()].map(c => c.right)) - left;
     };
-    const placeBtn = () => {
-      if (!btn || getComputedStyle(btn).position !== 'absolute') return;
-      const it = all[idx], w = it.offsetWidth, gap = all[1].offsetLeft - all[0].offsetLeft - w;
-      const mid = (Math.min(textRight(it), w) + w + gap) / 2;
-      btn.style.left = (all[0].offsetLeft + mid - btn.offsetWidth / 2) + 'px';
-      btn.style.top = (all[0].offsetTop - btn.offsetHeight - Math.max(16, it.offsetHeight * 0.06)) + 'px';
-    };
+    const placeBtn = () => {};   // arrow position is pure CSS (above the 2nd column, right-aligned)
     const go = (i, anim = true) => {
       idx = i;
       track.classList.toggle('is-snapping', anim);
