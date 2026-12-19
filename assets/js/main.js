@@ -96,14 +96,14 @@
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     for (const n of document.elementsFromPoint(x, y)) {
       const t = n.closest && n.closest('[data-tone]');
-      if (t) return t.dataset.tone;
+      if (t) return t.classList.contains('panel--yellow') ? 'yellow' : t.dataset.tone;
     }
     return 'light';
   };
   let ticking = false;
   const updateTone = () => {
     ticking = false;
-    [openBtn, railLogo].forEach(el => el.classList.toggle('on-dark', toneAt(el) === 'dark'));
+    [openBtn, railLogo].forEach(el => { const t = toneAt(el); el.classList.toggle('on-dark', t === 'dark'); el.classList.toggle('on-yellow', t === 'yellow'); });
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateTone); } };
   window.addEventListener('scroll', onScroll, { passive: true });
