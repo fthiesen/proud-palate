@@ -99,12 +99,16 @@
     const w = Math.min(w0, space * 0.8);
     lg.style.width = w + 'px';
     const h = h0 * (w / w0);
-    lg.style.left = (k.left - hr.left + (space - w) / 2) + 'px';
+    lg.style.left = (k.left - hr.left) + 'px';   // left-aligned with the texts
     lg.style.top = (cy - hr.top - h / 2) + 'px';
   };
   if (hero) { window.addEventListener('resize', placeHeroLogo); window.addEventListener('load', placeHeroLogo); document.fonts && document.fonts.ready.then(placeHeroLogo); placeHeroLogo(); }
   document.querySelectorAll('.pp-logo').forEach(svg => {
-    if (!svg.closest('.footer__logo')) requestAnimationFrame(() => play(svg));
+    if (svg.closest('.hero__logo')) {           // hero logo enters last, after the intro
+      const lg = svg.closest('.hero__logo');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { lg.classList.add('is-on'); play(svg); }, still ? 0 : 1500);
+    } else if (!svg.closest('.footer__logo')) requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));
   });
 

@@ -623,3 +623,15 @@ svg.arrow, svg.arrow-down {
 /* desktop: hero logo placed by JS in the white space; pinned while the next section slides over it */
 .hero__logo.is-placed { position: absolute; margin: 0; }
 .fx > .hero__logo { translate: 0 calc(var(--r) * -1px); }
+/* ---------- Hero intro: plate glides in, kicker, headline, arrow, then the logo falls in last ---------- */
+.hero__logo:not(.is-on) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .food--steak .food { animation: hero-plate 1.3s cubic-bezier(.2,.7,.2,1) both; }
+  .food--steak .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) both; }
+  .food--steak .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) both; }
+  .food--steak .panel__title .arrow { animation: hero-arrow .7s 1.05s cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes hero-plate { from { transform: translateX(14vw) rotate(10deg); filter: opacity(0); } to { transform: none; filter: none; } }
+@keyframes hero-up { from { translate: 0 28px; filter: opacity(0); } to { translate: 0 0; filter: none; } }
+@keyframes hero-title { from { translate: 0 60px; clip-path: inset(0 0 100% 0); } to { translate: 0 0; clip-path: inset(0 0 -20% 0); } }
+@keyframes hero-arrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
