@@ -443,7 +443,7 @@ main { margin-left: 0; }
   .panel--full::after { background: linear-gradient(180deg, rgba(26,6,16,.45) 0%, rgba(26,6,16,.1) 35%, rgba(26,6,16,.1) 55%, rgba(26,6,16,.65) 100%); }
 }
 /* Hero: steak v2 (white background, whole plate), pushed right and slightly up */
-.food--steak .food { width: min(96vw, 140vh); height: auto; right: -18vw; top: -15vh; mix-blend-mode: multiply; }
+.food--steak .food { width: min(106vw, 152vh); height: auto; right: -18vw; top: -15vh; mix-blend-mode: multiply; }
 @media (max-width: 760px) { .food--steak .food { width: 140vw; right: -34vw; top: 16vh; } }
 
 /* Round 5: ju.st-style scroll — panels scroll normally; while a panel enters or leaves,
