@@ -743,3 +743,17 @@ svg.arrow, svg.arrow-down {
 }
 /* phones: testimonials start closer to the top of the yellow panel */
 @media (max-width: 760px) { .panel.panel--yellow { padding-top: 96px; } }
+/* phones: About top spacing balanced — 32px to the lemon, 22px lemon > eyebrow, 10px eyebrow > headline */
+@media (max-width: 760px) {
+  #about .dd-f { margin-top: 32px; transform: none; }
+  #about .statement__eyebrow { margin-top: 22px; margin-bottom: 10px; }
+}
+/* phones: footer doodles and "Eating well, that easy." centred */
+@media (max-width: 760px) {
+  .footer__bottom > div:first-child { width: 100%; }
+  .footer .doodle-row { justify-content: center; }
+  .footer__tag { text-align: center; margin-left: auto; margin-right: auto; }
+}
+/* phones: steak plate a little bigger */
+@media (max-width: 760px) { .food--steak { --pw: min(205vw, calc(var(--bh) * 1.95)); } }
+@media (max-width: 760px) { .food--steak > .panel__kicker { top: max(var(--bt), calc(var(--bt) + var(--gap) + var(--pw) / 1.5 * 0.06)); } }
