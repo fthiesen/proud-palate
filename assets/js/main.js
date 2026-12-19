@@ -10,12 +10,12 @@
   // slide along its curve like food, then settle into their places in the logo.
   const BOWL = { cx: 454, cy: 238 };   // centre of the bowl arc in logo units
   const LETTERS = [ // x of the fall, y where it hits the rim, point where it leaves the rim, final pose
-    { c: 'pp-f0', x: 194.0, hitY: 299.0, out: [223.6, 348.3], end: [255.4, 349.99], r: [-30, 74.9, 60.3, 45],  delay: 1.02, hitAt: .714, outAt: .80,  dur: 1.2 },
-    { c: 'pp-f1', x: 189.3, hitY: 279.8, out: [263.3, 426.3], end: [307.97, 445.06], r: [140, 81, 45.4, -95], delay: 0.80, hitAt: .586, outAt: .757, dur: 1.3 },
-    { c: 'pp-f2', x: 187.0, hitY: 251.1, out: [387.5, 495.3], end: [432.93, 388.0], r: [-120, 79, 18.6, 38],  delay: 0.55, hitAt: .457, outAt: .686, dur: 1.15 },
-    { c: 'pp-f3', x: 720.5, hitY: 257.5, out: [555.1, 484.7], end: [511.67, 459.54], r: [-150, -85.7, -24.6, -24], delay: 0.62, hitAt: .50, outAt: .757, dur: 1.25 },
-    { c: 'pp-f4', x: 717.9, hitY: 279.4, out: [629.1, 433.6], end: [556.16, 375.88], r: [60, -78.1, -46, -40], delay: 0.90, hitAt: .571, outAt: .714, dur: 1.15 },
-    { c: 'pp-f5', x: 712.9, hitY: 303.4, out: [684.4, 350.9], end: [654.0, 353.89], r: [-80, -75.1, -48.1, -15], delay: 1.10, hitAt: .714, outAt: .80, dur: 1.3 },
+    { c: 'pp-f0', x: 194.0, hitY: 299.0, out: [223.6, 348.3], end: [252.9, 353.99], k: 1.074, r: [-30, 74.9, 60.3, 43.0],  delay: 1.02, hitAt: .714, outAt: .80,  dur: 1.2 },
+    { c: 'pp-f1', x: 189.3, hitY: 279.8, out: [263.3, 426.3], end: [303.97, 445.06], k: 1.032, r: [140, 81, 45.4, -95.0], delay: 0.80, hitAt: .586, outAt: .757, dur: 1.3 },
+    { c: 'pp-f2', x: 187.0, hitY: 251.1, out: [387.5, 495.3], end: [432.93, 390.5], k: 0.889, r: [-120, 79, 18.6, 32.5],  delay: 0.55, hitAt: .457, outAt: .686, dur: 1.15 },
+    { c: 'pp-f3', x: 720.5, hitY: 257.5, out: [555.1, 484.7], end: [504.67, 454.04], k: 1.0, r: [-150, -85.7, -24.6, -24.0], delay: 0.62, hitAt: .50, outAt: .757, dur: 1.25 },
+    { c: 'pp-f4', x: 717.9, hitY: 279.4, out: [629.1, 433.6], end: [558.16, 375.88], k: 0.944, r: [60, -78.1, -46, -40.0], delay: 0.90, hitAt: .571, outAt: .714, dur: 1.15 },
+    { c: 'pp-f5', x: 712.9, hitY: 303.4, out: [684.4, 350.9], end: [652.0, 356.39], k: 0.963, r: [-80, -75.1, -48.1, -18.0], delay: 1.10, hitAt: .714, outAt: .80, dur: 1.3 },
   ];
   const lerp = (a, b, t) => a + (b - a) * t;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,7 +39,7 @@
       const a0 = Math.atan2(hy - BOWL.cy, hx - BOWL.cx), a1 = Math.atan2(L.out[1] - BOWL.cy, L.out[0] - BOWL.cx);
       const r0 = Math.hypot(hx - BOWL.cx, hy - BOWL.cy), r1 = Math.hypot(L.out[0] - BOWL.cx, L.out[1] - BOWL.cy);
       const frames = [];
-      const push = (t, x, y, rot) => frames.push({ offset: Math.min(1, t / total), transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)` });
+      const push = (t, x, y, rot, sc) => frames.push({ offset: Math.min(1, t / total), transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc ?? 1).toFixed(3)})` });
       const N1 = 24, N2 = 18, N3 = 18;
       for (let i = 0; i < N1; i++) { // free fall (gravity), spinning
         const u = i / N1, t = u * tFall;
@@ -52,7 +52,7 @@
       }
       for (let i = 0; i <= N3; i++) { // ease into its place in the logo
         const u = i / N3, e = 1 - Math.pow(1 - u, 3.2);
-        push(tFall + tSlide + u * tSettle * 1.6, lerp(L.out[0], L.end[0], e), lerp(L.out[1], L.end[1], e), lerp(L.r[2], L.r[3], e));
+        push(tFall + tSlide + u * tSettle * 1.6, lerp(L.out[0], L.end[0], e), lerp(L.out[1], L.end[1], e), lerp(L.r[2], L.r[3], e), lerp(1, L.k, e));
       }
       const totalMs = (tFall + tSlide + tSettle * 1.6) * 1000;
       frames.forEach(f => { f.offset = Math.min(1, f.offset * total * 1000 / totalMs); });
@@ -60,7 +60,8 @@
       frames[0].opacity = 0; frames[2].opacity = 1;
       frames.forEach((f, i) => { if (i > 2) f.opacity = 1; });
       frames[1].opacity = 0.5;
-      el.animate(frames, { duration: totalMs, delay: L.delay * 1000, easing: 'linear', fill: 'both' });
+      const anim = el.animate(frames, { duration: totalMs, delay: L.delay * 1000, easing: 'linear', fill: 'backwards' });
+      anim.onfinish = () => anim.cancel(); // hand back to the crisp static pose (no leftover compositor layer)
     });
   };
   const play = svg => { svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); animateLetters(svg); };
@@ -123,6 +124,30 @@
   drift();
 
   // ---- Reveal each panel as it comes in
+  // ---- ju.st-style section transitions (see style.css "Round 5")
+  const fxPanels = [...document.querySelectorAll('.panel--photo, .panel--food, .panel--color')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let fxQueued = false;
+  const fxUpdate = () => {
+    fxQueued = false;
+    const vh = window.innerHeight;
+    fxPanels.forEach(p => {
+      const h = p.offsetHeight;
+      const ok = !reduceMotion && h <= vh * 1.08;
+      p.classList.toggle('fx', ok);
+      if (!ok) return;
+      const top = p.getBoundingClientRect().top;
+      const r = Math.max(-h, Math.min(vh, top));            // >0 entering from below, <0 leaving at the top
+      p.style.setProperty('--r', r.toFixed(1));
+      const enter = r > 0 ? r / vh : 0;                     // 1 → 0 while it comes in
+      p.style.setProperty('--o', (1 - 0.75 * Math.min(1, enter * 1.4)).toFixed(3));
+    });
+  };
+  const fxQueue = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(fxUpdate); } };
+  window.addEventListener('scroll', fxQueue, { passive: true });
+  window.addEventListener('resize', fxQueue);
+  fxUpdate();
+
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-in'); });
   }, { threshold: 0.35 });

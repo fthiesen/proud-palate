@@ -280,7 +280,8 @@ main { margin-left: 0; }
 }
 
 /* Animated logo (from the Proud Palate logo animation) */
-.pp-logo{display:block;width:100%;height:auto;overflow:visible}
+.pp-logo{display:block;width:100%;height:auto;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.pp-pl,.pp-fall{stroke:currentColor;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke}
 .pp-pl,.pp-fall,.pp-tag{transform-box:view-box}
 .pp-run .pp-pl,.pp-run .pp-dash{animation:pp-fade .4s ease-out both}
 .pp-run .pp-plate{animation:pp-plate 1s .15s cubic-bezier(.3,.7,.3,1) both;stroke-dasharray:1090}
@@ -419,7 +420,11 @@ main { margin-left: 0; }
 
 /* Round 4: full-bleed photos (sections 2 to charcuterie), like draft 1 */
 .panel--full { color: #fff; background: var(--wine-deep, #500330); }
-.panel--full .panel__title { font-size: clamp(40px, 4.2vw, 80px); max-width: none; color: #fff; }
+.panel--full .panel__title { font-size: clamp(48px, 7.6vw, 150px); max-width: none; color: #fff; }
+.panel--full { padding-right: 4vw; }
+.nw2 { white-space: nowrap; }
+.panel--full .panel__title .nw { white-space: normal; }
+.panel--full .panel__title, .food--steak .panel__title { text-wrap: wrap; }
 .panel--full .panel__kicker { color: #fff; }
 .panel--full .panel__kicker span { color: var(--yellow); opacity: 1; }
 .panel--full .hl { color: var(--yellow); }
@@ -431,9 +436,25 @@ main { margin-left: 0; }
 .photo--dinner .panel__bg { object-position: 50% 62%; }
 .photo--board .panel__bg { object-position: 50% 45%; }
 @media (max-width: 760px) {
-  .panel--full .panel__title { font-size: clamp(28px, 7.8vw, 44px); }
+  .panel--full .panel__title { font-size: clamp(38px, 10.6vw, 54px); text-wrap: balance; }
+  .panel--full .panel__title br { display: none; }
+  .panel--full { padding-right: var(--m, 22px); }
   .panel--full::after { background: linear-gradient(180deg, rgba(26,6,16,.45) 0%, rgba(26,6,16,.1) 35%, rgba(26,6,16,.1) 55%, rgba(26,6,16,.65) 100%); }
 }
 /* Hero: steak v2 (white background, whole plate), pushed right and slightly up */
 .food--steak .food { width: 96vw; height: auto; right: -18vw; top: -15vh; mix-blend-mode: multiply; }
 @media (max-width: 760px) { .food--steak .food { width: 140vw; right: -34vw; top: 16vh; } }
+
+/* Round 5: ju.st-style scroll — panels scroll normally; while a panel enters or leaves,
+   its photo moves at half speed (parallax) and its text stays pinned in place,
+   revealed (entering) or wiped (leaving) by the panel edge. JS sets --r (panel top in px). */
+.panel { position: relative; }
+.fx { --r: 0; --o: 1; }
+.fx > .panel__bg, .fx > .food { translate: 0 calc(var(--r) * -0.5px); }
+.fx > .panel__kicker, .fx > .panel__title, .fx > .statement, .fx > .quote, .fx > .doodle {
+  translate: 0 calc(var(--r) * -1px);
+}
+.fx > .panel__kicker, .fx > .panel__title, .fx > .statement, .fx > .quote { opacity: var(--o) !important; transform: none !important; transition: none !important; }
+.fx > .panel__bg { transform: none; transition: none; }
+.fx > .food { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .fx > * { translate: none !important; opacity: 1 !important; } }
