@@ -64,7 +64,7 @@
       anim.onfinish = () => anim.cancel(); // hand back to the crisp static pose (no leftover compositor layer)
     });
   };
-  const play = svg => { svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); animateLetters(svg); };
+  const play = svg => { const now = performance.now(); if (!svg.getBoundingClientRect().width) return; if (svg._pp && now - svg._pp < 4000) return; svg._pp = now; svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); animateLetters(svg); };
   document.querySelectorAll('.pp-logo').forEach(svg => {
     requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));

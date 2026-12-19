@@ -281,6 +281,7 @@ main { margin-left: 0; }
 
 /* Animated logo (from the Proud Palate logo animation) */
 .pp-logo{display:block;width:100%;height:auto;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.pp-fall{pointer-events:none}
 .pp-pl,.pp-fall{stroke:currentColor;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke}
 .pp-pl,.pp-fall,.pp-tag{transform-box:view-box}
 .pp-run .pp-pl,.pp-run .pp-dash{animation:pp-fade .4s ease-out both}
