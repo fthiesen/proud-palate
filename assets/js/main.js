@@ -86,28 +86,28 @@
   const placeHeroLogo = () => {
     const lg = hero && hero.querySelector('.hero__logo'); if (!lg) return;
     if (window.innerWidth <= 760) { lg.classList.remove('is-placed'); lg.style.left = lg.style.top = lg.style.width = ''; return; }
-    const hr = hero.getBoundingClientRect(), k = heroKicker.getBoundingClientRect(), tt = hero.querySelector('.panel__title').getBoundingClientRect();
-    const img = hero.querySelector('.food').getBoundingClientRect(), r = hero.style.getPropertyValue('--r') ? 0 : 0;
+    // offsets ignore transforms, so the intro animations can't skew the measurement
+    const tt = hero.querySelector('.panel__title'), im = hero.querySelector('.food');
+    const kL = heroKicker.offsetLeft, kB = heroKicker.offsetTop + heroKicker.offsetHeight, tT = tt.offsetTop;
     lg.classList.add('is-placed'); lg.style.width = '';
     const w0 = lg.offsetWidth, h0 = lg.offsetHeight;
-    const cy = (k.bottom + tt.top) / 2;                       // vertical centre of the gap
-    const yr = Math.min(1, Math.max(0, (cy - img.top) / img.height)) * (PLATE.length - 1);
+    const cy = (kB + tT) / 2;                                 // vertical centre between the two texts
+    const yr = Math.min(1, Math.max(0, (cy - im.offsetTop) / im.offsetHeight)) * (PLATE.length - 1);
     const i = Math.floor(yr), f = yr - i, a = PLATE[i], b = PLATE[Math.min(i + 1, PLATE.length - 1)];
     const frac = (a === 1 || b === 1) ? Math.min(a, b) : a + (b - a) * f;
-    const plateLeft = img.left + frac * img.width;
-    const space = plateLeft - k.left;
+    const space = im.offsetLeft + frac * im.offsetWidth - kL;
     const w = Math.min(w0, space * 0.8);
     lg.style.width = w + 'px';
     const h = h0 * (w / w0);
-    lg.style.left = (k.left - hr.left) + 'px';   // left-aligned with the texts
-    lg.style.top = (cy - hr.top - h / 2) + 'px';
+    lg.style.left = kL + 'px';                                // left-aligned with the texts
+    lg.style.top = (cy - h / 2) + 'px';
   };
   if (hero) { window.addEventListener('resize', placeHeroLogo); window.addEventListener('load', placeHeroLogo); document.fonts && document.fonts.ready.then(placeHeroLogo); placeHeroLogo(); }
   document.querySelectorAll('.pp-logo').forEach(svg => {
     if (svg.closest('.hero__logo')) {           // hero logo enters last, after the intro
       const lg = svg.closest('.hero__logo');
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(() => { lg.classList.add('is-on'); play(svg); }, still ? 0 : 1500);
+      setTimeout(() => { lg.classList.add('is-on'); play(svg); }, still ? 0 : 450);
     } else if (!svg.closest('.footer__logo')) requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));
   });

@@ -629,7 +629,7 @@ svg.arrow, svg.arrow-down {
   .food--steak .food { animation: hero-plate 1.3s cubic-bezier(.2,.7,.2,1) both; }
   .food--steak .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) both; }
   .food--steak .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) both; }
-  .food--steak .panel__title .arrow { animation: hero-arrow .7s 1.05s cubic-bezier(.2,.7,.2,1) both; }
+  .food--steak .panel__title .arrow { animation: hero-arrow .7s 1.9s cubic-bezier(.2,.7,.2,1) both; }
 }
 @keyframes hero-plate { from { transform: translateX(14vw) rotate(10deg); filter: opacity(0); } to { transform: none; filter: none; } }
 @keyframes hero-up { from { translate: 0 28px; filter: opacity(0); } to { translate: 0 0; filter: none; } }
