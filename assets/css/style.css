@@ -776,3 +776,38 @@ svg.arrow, svg.arrow-down {
 @media (max-width: 760px) { .menu__close { left: auto; right: 22px; top: 18px; } }
 /* phones: lemon > "Meet Chef Barb" gap = "Meet Chef Barb" > headline gap */
 @media (max-width: 760px) { #about .statement__eyebrow { margin-top: 7px; } }
+/* ---------- Smooth scroll effects: CSS scroll-driven animations (run on the compositor, no JS per frame).
+   Same maths as the JS version: over the panel's whole pass (cover 0% → 100%) its top goes from
+   +viewport height to −panel height, so "pinned" = translate from −100dvh to +h, half speed = half of that. */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs { view-timeline: --pv block; }
+  .sda .fxs > .panel__kicker, .sda .fxs > .panel__title, .sda .fxs > .statement, .sda .fxs > .quote {
+    transform: none !important; transition: none !important;
+    animation: fx-pin linear both, fx-o linear both;
+    animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%;
+  }
+  .sda .fxs > .doodle, .sda .fxs > .hero__logo { animation: fx-pin linear both; animation-timeline: --pv; animation-range: cover 0% cover 100%; }
+  .sda .fxs > .panel__bg, .sda .fxs > .food { transform: none; transition: none; opacity: 1; animation: fx-half linear both; animation-timeline: --pv; animation-range: cover 0% cover 100%; }
+  .sda .fxs.panel--yellow > .quote { animation-name: fx-pin3, fx-o; }
+  .sda .fxs.panel--yellow > .doodle { animation-name: fx-pin3; }
+  /* hero: keep the intro animations and add the scroll pin on top of them */
+  .sda .fxs.food--steak > .food { animation: hero-plate 1.3s cubic-bezier(.2,.7,.2,1) both, fx-half linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; }
+  .sda .fxs.food--steak > .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) backwards, fx-pin linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs.food--steak > .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) backwards, fx-pin linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs > .panel__bg, .sda .fxs > .food, .sda .fxs > .panel__title, .sda .fxs > .panel__kicker, .sda .fxs > .quote, .sda .fxs > .statement { will-change: translate, opacity; }
+  /* meal prep strip */
+  .sda .strip { view-timeline: --sv block; }
+  .sda .strip__row { transform: none; will-change: translate; animation: strip-l linear both; animation-timeline: --sv; animation-range: cover 0% cover 100%; }
+  .sda .strip__row--right { animation-name: strip-r; }
+}
+@keyframes fx-pin  { from { translate: 0 -100dvh; } to { translate: 0 calc(var(--h, 800) * 1px); } }
+@keyframes fx-half { from { translate: 0 -50dvh; }  to { translate: 0 calc(var(--h, 800) * .5px); } }
+@keyframes fx-pin3 { from { translate: 0 -30dvh; }  to { translate: 0 calc(var(--h, 800) * .3px); } }
+@keyframes fx-o { 0%, 14% { opacity: .25; } 50%, 100% { opacity: 1; } }
+@keyframes strip-l { from { translate: 0 0; } to { translate: calc(var(--a, 0) * -1px) 0; } }
+@keyframes strip-r { from { translate: calc(var(--a, 0) * -1px) 0; } to { translate: 0 0; } }
+@media (max-width: 760px) {
+  @keyframes fx-o { 0%, 7% { opacity: .55; } 32%, 100% { opacity: 1; } }
+  /* white plate on a white panel: no blend mode needed (blending is costly while scrolling on phones) */
+  .food--steak .food { mix-blend-mode: normal; }
+}
