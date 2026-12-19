@@ -735,3 +735,9 @@ svg.arrow, svg.arrow-down {
   .food--steak > .panel__kicker { position: absolute; left: var(--m); right: var(--m); top: calc(var(--bt) + var(--gap) + var(--pw) / 1.5 * 0.06); margin: 0; }
 }
 @media (max-width: 760px) { .food--steak > .panel__title { margin-top: auto; } }
+/* mobile: About doodle back on the left above "Meet Chef Barb" (as before); How it works text gets more line spacing */
+@media (max-width: 760px) {
+  #about .dd-f { position: relative; order: 1; top: auto; right: auto; margin: 44px 22px 0; --s: 64px; align-self: flex-start; }
+  #about .statement__eyebrow { margin-top: 18px; }
+  .statement__text { line-height: 1.24; }
+}
