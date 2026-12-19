@@ -139,50 +139,67 @@
   window.addEventListener('load', fitFooter);
 
 
-  // ---- Testimonials: drag, arrow to the next one, autoplay (loops)
+  // ---- Testimonials: drag, arrow to the next one, autoplay; endless loop to the right
   document.querySelectorAll('[data-drag]').forEach(box => {
     const track = box.querySelector('.quotes__track');
     const items = [...track.children];
+    const n = items.length;
+    items.forEach(it => { const c = it.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('is-clone'); track.appendChild(c); });
+    const all = [...track.children];
     const btn = box.querySelector('.quotes__next');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let x = 0, start = 0, base = 0, down = false, idx = 0, timer = null, seen = false;
-    const stops = () => items.map(it => -(it.offsetLeft - items[0].offsetLeft));
+    const stop = i => -(all[i].offsetLeft - all[0].offsetLeft);
     const set = v => { x = v; track.style.transform = `translate3d(${v}px,0,0)`; };
-    const go = i => { idx = (i + items.length) % items.length; track.classList.add('is-snapping'); set(stops()[idx]); };
+    const textRight = it => {
+      const r = document.createRange(); r.selectNodeContents(it.querySelector('blockquote'));
+      const left = it.getBoundingClientRect().left;
+      return Math.max(...[...r.getClientRects()].map(c => c.right)) - left;
+    };
     const placeBtn = () => {
       if (!btn || getComputedStyle(btn).position !== 'absolute') return;
-      const a = items[0], gap = items[1].offsetLeft - a.offsetLeft - a.offsetWidth;
-      btn.style.left = (a.offsetWidth + gap / 2 - btn.offsetWidth / 2) + 'px';
-      const q = a.querySelector('blockquote'), lh = parseFloat(getComputedStyle(q).lineHeight) || 40;
-      btn.style.top = (a.offsetTop + q.offsetTop + lh / 2 - btn.offsetHeight / 2) + 'px';
+      const it = all[idx], w = it.offsetWidth, gap = all[1].offsetLeft - all[0].offsetLeft - w;
+      const mid = (Math.min(textRight(it), w) + w + gap) / 2;
+      btn.style.left = (all[0].offsetLeft + mid - btn.offsetWidth / 2) + 'px';
+      btn.style.top = (all[0].offsetTop - btn.offsetHeight - Math.max(16, it.offsetHeight * 0.06)) + 'px';
     };
+    const go = (i, anim = true) => {
+      idx = i;
+      track.classList.toggle('is-snapping', anim);
+      set(stop(idx));
+      if (!anim) { idx = ((idx % n) + n) % n; set(stop(idx)); }
+      placeBtn();
+    };
+    track.addEventListener('transitionend', () => {
+      track.classList.remove('is-snapping');
+      if (idx >= n) { idx -= n; set(stop(idx)); placeBtn(); }   // seamless wrap: clone -> original
+    });
     const restart = () => { clearInterval(timer); if (!still && seen) timer = setInterval(() => { if (!down) go(idx + 1); }, 6000); };
-    track.addEventListener('transitionend', () => track.classList.remove('is-snapping'));
-    if (btn) btn.addEventListener('click', () => { go(idx + 1); restart(); });
+    if (btn) btn.addEventListener('click', () => { if (idx >= n) { idx -= n; set(stop(idx)); } go(idx + 1); restart(); });
     box.addEventListener('pointerdown', e => {
       if (e.target.closest('.quotes__next')) return;
+      if (idx >= n) { idx -= n; set(stop(idx)); }
       down = true; start = e.clientX; base = x;
       track.classList.remove('is-snapping'); box.classList.add('is-dragging');
       box.setPointerCapture(e.pointerId);
     });
     box.addEventListener('pointermove', e => {
       if (!down) return;
-      const s = stops(), min = s[s.length - 1];
       let v = base + e.clientX - start;
-      if (v > 0) v = v * 0.3; else if (v < min) v = min + (v - min) * 0.3;
+      if (v > 0) v = v * 0.3;
       set(v);
     });
     const up = () => {
       if (!down) return; down = false; box.classList.remove('is-dragging');
-      const s = stops(); let best = 0;
-      s.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(s[best] - x)) best = i; });
+      let best = 0;
+      all.forEach((_, i) => { if (Math.abs(stop(i) - x) < Math.abs(stop(best) - x)) best = i; });
       go(best); restart();
     };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('dragstart', e => e.preventDefault());
-    window.addEventListener('resize', () => { placeBtn(); track.classList.remove('is-snapping'); set(stops()[idx]); });
+    window.addEventListener('resize', () => go(idx % n, false));
     new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) restart(); else clearInterval(timer); }, { threshold: .4 }).observe(box);
-    placeBtn(); window.addEventListener('load', placeBtn);
+    placeBtn(); window.addEventListener('load', placeBtn); document.fonts && document.fonts.ready.then(placeBtn);
   });
 
   // ---- Meal prep strip: rows run with the scroll (top row right, bottom row left)

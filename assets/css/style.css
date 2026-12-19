@@ -2,7 +2,7 @@
    Palette: wine + yellow lead; green only as an occasional accent, never next to yellow */
 :root {
   --wine: #500330;
-  --wine-bright: #891c56;
+  --wine-bright: #7a3358;
   --yellow: #fdb813;
   --green: #0c4426;
   --green-bright: #016f55;
@@ -548,7 +548,7 @@ main { margin-left: 0; }
 .quotes__track { align-items: flex-start; }
 .split__img--barb { object-position: 50% 0; }
 /* testimonials alternate wine / white */
-.quotes__item:nth-child(even) { color: var(--wine-bright); }
+.quotes__item.is-alt { color: var(--wine-bright); }
 /* menu arrows point right; on hover the item's arrow turns down */
 .menu__nav .arrow-down { transform: rotate(-90deg); margin-left: .35em; }
 .menu__nav a:hover .arrow-down, .menu__nav a:focus-visible .arrow-down { transform: rotate(0deg); }
@@ -564,3 +564,10 @@ svg.arrow, svg.arrow-down {
   font-size: 22px; color: var(--wine); padding: 8px 0; line-height: normal; opacity: .8;
 }
 .menu__nav .arrow-down { margin-right: .3em; }
+.quotes__next { transition: left .6s cubic-bezier(.2,.7,.2,1); }
+.hl-wine { color: #891c56; }
+.contact { align-items: start; }
+.contact__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact__form input, .contact__form textarea { width: 100%; min-width: 0; }
+.dd-h { top: auto; bottom: 14vh; }
+@media (max-width: 760px) { .contact__form { grid-template-columns: minmax(0, 1fr); } }
