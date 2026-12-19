@@ -654,7 +654,7 @@ svg.arrow, svg.arrow-down {
 /* mobile: logo on the left, menu icon on the right; service kickers sit mid-height, away from the logo */
 @media (max-width: 800px) {
   .rail { flex-direction: row-reverse; }
-  .panel--full > .panel__kicker { margin-top: auto; margin-bottom: auto; }
+  .panel--full > .panel__kicker { margin-top: auto; margin-bottom: 0; }
 }
 @media (max-width: 760px) {
   /* footer doodles always on one line; they shrink on very narrow phones */
@@ -703,4 +703,8 @@ svg.arrow, svg.arrow-down {
     --pw: min(185vw, calc(var(--bh) * 1.75));
   }
   .food--steak .food { width: var(--pw); top: calc(var(--bt) + (var(--bh) - var(--pw) / 1.5) / 2); right: calc((100vw - var(--pw)) / 2); }
+}
+/* mobile services: kicker sits right above the headline; a little more darkness there so it reads */
+@media (max-width: 760px) {
+  .panel--full::after { background: linear-gradient(180deg, rgba(26,6,16,.35) 0%, rgba(26,6,16,0) 22%, rgba(26,6,16,0) 40%, rgba(26,6,16,.72) 72%, rgba(26,6,16,.8) 100%); }
 }
