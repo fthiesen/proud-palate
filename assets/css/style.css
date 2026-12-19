@@ -496,19 +496,16 @@ main { margin-left: 0; }
 }
 
 /* ---------- Meal prep photo strip ---------- */
-.strip { position: relative; background: var(--cream); padding: 12vh 0; overflow: hidden; display: grid; gap: 18px; }
+.strip { position: relative; background: var(--cream); padding: 18px 0; overflow: hidden; display: grid; gap: 18px; }
 .strip__row { display: flex; width: max-content; }
 .strip__set { display: flex; gap: 18px; padding-right: 18px; list-style: none; margin: 0; }
 .strip__set li { flex: 0 0 auto; }
-.strip__set img { display: block; height: clamp(180px, 30vh, 320px); width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
-.strip__row--left  { animation: strip-left 70s linear infinite; }
-.strip__row--right { animation: strip-left 70s linear infinite reverse; }
-@keyframes strip-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .strip__row { animation: none; } }
+.strip__set img { display: block; height: clamp(180px, 30vh, 320px); width: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.strip__row { will-change: transform; }
 @media (max-width: 760px) {
-  .strip { padding: calc(2 * var(--m, 22px)) 0; gap: 12px; }
+  .strip { padding: 12px 0; gap: 12px; }
   .strip__set { gap: 12px; padding-right: 12px; }
-  .strip__set img { height: 150px; border-radius: 14px; }
+  .strip__set img { height: 150px; }
 }
 
 /* ---------- Testimonials: drag to see more, next one peeks on the right ---------- */
@@ -524,3 +521,14 @@ main { margin-left: 0; }
   .quotes__item { flex-basis: 78vw; }
 }
 .split__img--barb { object-position: 50% 30%; }
+
+/* arrow to the next testimonial, sitting in the gap */
+.quotes { position: relative; }
+.quotes__next { position: absolute; left: 0; top: 0; z-index: 2; background: none; border: 0; padding: .2em; margin: 0; cursor: pointer; color: var(--wine); font-size: clamp(28px, 3.4vw, 60px); line-height: 0; }
+.quotes__next .arrow { margin: 0; width: 1.45em; }
+.quotes__next:hover .arrow { transform: translateX(.2em); }
+.quotes__next:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .quotes__next { position: static; display: block; margin-top: var(--m, 22px); font-size: 36px; }
+}
+.split__text p:not(.statement__eyebrow) + p { margin-top: 1em; }

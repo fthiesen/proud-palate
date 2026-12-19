@@ -139,37 +139,72 @@
   window.addEventListener('load', fitFooter);
 
 
-  // ---- Testimonials: drag (mouse, touch, pen) and snap to the nearest one
+  // ---- Testimonials: drag, arrow to the next one, autoplay (loops)
   document.querySelectorAll('[data-drag]').forEach(box => {
     const track = box.querySelector('.quotes__track');
     const items = [...track.children];
-    let x = 0, start = 0, base = 0, down = false, moved = false;
+    const btn = box.querySelector('.quotes__next');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0, start = 0, base = 0, down = false, idx = 0, timer = null, seen = false;
     const stops = () => items.map(it => -(it.offsetLeft - items[0].offsetLeft));
     const set = v => { x = v; track.style.transform = `translate3d(${v}px,0,0)`; };
-    const snap = () => {
-      const s = stops(); let best = s[0];
-      s.forEach(v => { if (Math.abs(v - x) < Math.abs(best - x)) best = v; });
-      track.classList.add('is-snapping'); set(best);
+    const go = i => { idx = (i + items.length) % items.length; track.classList.add('is-snapping'); set(stops()[idx]); };
+    const placeBtn = () => {
+      if (!btn || getComputedStyle(btn).position !== 'absolute') return;
+      const a = items[0], gap = items[1].offsetLeft - a.offsetLeft - a.offsetWidth;
+      const q = a.querySelector('blockquote'), lh = parseFloat(getComputedStyle(q).lineHeight) || q.offsetHeight;
+      btn.style.left = (a.offsetWidth + gap / 2 - btn.offsetWidth / 2) + 'px';
+      btn.style.top = (q.offsetTop + lh / 2 - btn.offsetHeight / 2) + 'px';
     };
+    const restart = () => { clearInterval(timer); if (!still && seen) timer = setInterval(() => { if (!down) go(idx + 1); }, 6000); };
     track.addEventListener('transitionend', () => track.classList.remove('is-snapping'));
+    if (btn) btn.addEventListener('click', () => { go(idx + 1); restart(); });
     box.addEventListener('pointerdown', e => {
-      down = true; moved = false; start = e.clientX; base = x;
+      if (e.target.closest('.quotes__next')) return;
+      down = true; start = e.clientX; base = x;
       track.classList.remove('is-snapping'); box.classList.add('is-dragging');
       box.setPointerCapture(e.pointerId);
     });
     box.addEventListener('pointermove', e => {
       if (!down) return;
-      const dx = e.clientX - start; if (Math.abs(dx) > 3) moved = true;
       const s = stops(), min = s[s.length - 1];
-      let v = base + dx;
+      let v = base + e.clientX - start;
       if (v > 0) v = v * 0.3; else if (v < min) v = min + (v - min) * 0.3;
       set(v);
     });
-    const up = () => { if (!down) return; down = false; box.classList.remove('is-dragging'); snap(); };
+    const up = () => {
+      if (!down) return; down = false; box.classList.remove('is-dragging');
+      const s = stops(); let best = 0;
+      s.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(s[best] - x)) best = i; });
+      go(best); restart();
+    };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     box.addEventListener('dragstart', e => e.preventDefault());
-    window.addEventListener('resize', snap);
+    window.addEventListener('resize', () => { placeBtn(); track.classList.remove('is-snapping'); set(stops()[idx]); });
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) restart(); else clearInterval(timer); }, { threshold: .4 }).observe(box);
+    placeBtn(); window.addEventListener('load', placeBtn);
   });
+
+  // ---- Meal prep strip: rows run with the scroll (top row right, bottom row left)
+  const strip = document.querySelector('.strip');
+  if (strip) {
+    const rows = [...strip.querySelectorAll('.strip__row')];
+    let q = false;
+    const run = () => {
+      q = false;
+      const r = strip.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth;
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      rows.forEach(row => {
+        const a = Math.min(row.scrollWidth - vw, vw * 0.6);
+        const v = row.classList.contains('strip__row--right') ? -a + p * a : -p * a;
+        row.style.transform = `translate3d(${v}px,0,0)`;
+      });
+    };
+    const ask = () => { if (!q) { q = true; requestAnimationFrame(run); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask); window.addEventListener('load', ask); run();
+  }
 
   // ---- ju.st-style section transitions (see style.css "Round 5")
   const fxPanels = [...document.querySelectorAll('.panel--photo, .panel--food, .panel--color')];
