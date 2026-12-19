@@ -824,3 +824,11 @@ svg.arrow, svg.arrow-down {
   .food--steak > .panel__kicker { top: calc(var(--L) + var(--G)); }
   .food--steak .food { top: calc(var(--L) + var(--G) + var(--kh) + var(--mg) - var(--pw) / 1.5 * 0.124); }
 }
+/* phones (round 12): measure the plate to its rim (not the shadow: drawn part 12.4%–90.5% = 0.521 x width);
+   the gap below the group is 3/4 of the gap above it */
+@media (max-width: 760px) {
+  .food--steak {
+    --pw: min(205vw, calc((var(--A) - var(--kh) - var(--mg) - 42px) / 0.521));
+    --G: calc((var(--A) - var(--kh) - var(--mg) - var(--pw) * 0.521) / 1.75);
+  }
+}
