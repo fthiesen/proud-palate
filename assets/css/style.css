@@ -586,3 +586,4 @@ svg.arrow, svg.arrow-down {
   .quotes__item { flex: 0 0 100%; }
 }
 .quotes__next { padding-right: 0; }
+@media (min-width: 761px) { .quotes__item blockquote { font-size: .72em; } }
