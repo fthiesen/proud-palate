@@ -435,7 +435,7 @@ main { margin-left: 0; }
     linear-gradient(180deg, rgba(26,6,16,.30) 0%, rgba(26,6,16,0) 28%, rgba(26,6,16,0) 55%, rgba(26,6,16,.55) 100%);
 }
 .photo--dinner .panel__bg { object-position: 50% 62%; }
-.photo--board .panel__bg { object-position: 50% 45%; }
+.photo--board .panel__bg { object-position: 50% 50%; }
 @media (max-width: 760px) {
   .panel--full .panel__title { font-size: clamp(38px, 10.6vw, 54px); text-wrap: balance; }
   .panel--full .panel__title br { display: none; }
