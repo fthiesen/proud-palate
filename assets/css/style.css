@@ -465,7 +465,10 @@ main { margin-left: 0; }
 /* Two-colour logo (as on her Instagram): letters in the main colour; dash under the O, plate and PERSONAL CHEF in the accent.
    Wine logo -> yellow accent; yellow logo (dark backgrounds) -> white accent. */
 .pp-logo { --pp-accent: var(--yellow); }
-.on-dark .pp-logo, .on-yellow .pp-logo { --pp-accent: #fff; }
+.on-yellow .pp-logo { --pp-accent: #fff; }
+/* On wine / dark backgrounds the logo is inverted: PROUD PALATE in white, dash, plate and PERSONAL CHEF in yellow */
+.rail__logo.on-dark { color: #fff; }
+.on-dark .pp-logo { --pp-accent: var(--yellow); }
 .pp-logo .pp-dash, .pp-logo .pp-tag { fill: var(--pp-accent); }
 .pp-logo .pp-plate { stroke: var(--pp-accent); }
 /* Menu: more air between items; arrows shorter, centred on each word, never touching the next item */
