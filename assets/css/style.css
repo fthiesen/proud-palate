@@ -601,3 +601,9 @@ svg.arrow, svg.arrow-down {
 @media (max-width: 760px) { .panel--yellow .dd-d { top: 76px; } .panel--yellow { padding-top: 150px; } }
 .panel--yellow { min-height: 82vh; min-height: 82svh; }
 @media (max-width: 760px) { .panel--yellow { min-height: 0; } }
+.contact__intro { max-width: 44ch; }
+/* intro text as wide as the title, so it sits in ~3 lines */
+.contact__head { width: min-content; }
+.contact__intro { max-width: none; }
+@media (max-width: 760px) { .contact__head { width: auto; } }
+.footer__credit a { font-weight: inherit; }
