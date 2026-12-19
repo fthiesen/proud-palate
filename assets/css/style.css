@@ -470,7 +470,7 @@ main { margin-left: 0; }
 .rail__logo.on-dark { color: #fff; }
 .on-dark .pp-logo { --pp-accent: var(--yellow); }
 .pp-logo .pp-dash { fill: var(--pp-accent); }
-.pp-logo .pp-tag { fill: var(--pp-accent); }
+.pp-logo .pp-tag { fill: currentColor; }
 .pp-logo .pp-plate { stroke: var(--pp-accent); }
 /* Footer reveal (like ju.st): the footer sits fixed underneath; the page slides up and uncovers it */
 .has-reveal main { position: relative; z-index: 2; background: var(--cream); margin-bottom: var(--foot-h, 0px); }
