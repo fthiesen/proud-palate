@@ -644,3 +644,5 @@ svg.arrow, svg.arrow-down {
 .quotes__stars svg { width: 30px; height: 30px; }
 @media (max-width: 760px) { .quotes__stars svg { width: 24px; height: 24px; } }
 .contact__intro { max-width: 26em; }
+/* How it works: text a little smaller */
+.statement__text { font-size: clamp(30px, 3.9vw, 66px); }
