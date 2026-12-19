@@ -479,5 +479,47 @@ main { margin-left: 0; }
 .menu__nav a:hover .arrow-down { transform: translateY(.08em); }
 @media (max-width: 760px) { .menu__nav a { font-size: clamp(30px, 8.6vw, 46px); padding: .22em 0; } }
 /* Footer reveal (like ju.st): the footer sits fixed underneath; the page slides up and uncovers it */
-.has-reveal main { position: relative; z-index: 2; background: var(--cream); margin-bottom: var(--foot-h, 0px); box-shadow: 0 30px 60px -30px rgba(26,6,16,.35); }
+.has-reveal main { position: relative; z-index: 2; background: var(--cream); margin-bottom: var(--foot-h, 0px); }
 .has-reveal .footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; }
+/* "Ready to" / "talk food? →" always exactly two lines */
+.contact__title { text-wrap: wrap; }
+.contact__title .nw2 { white-space: nowrap; }
+@media (max-width: 760px) {
+  .contact__title { font-size: clamp(42px, 12.4vw, 48px); }
+  .contact__title .arrow { width: 1.05em; }
+}
+/* title column hugs "talk food? →" so the form never overflows */
+.contact { grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .contact { grid-template-columns: 1fr; }
+  .dd-g { top: auto; bottom: 40px; right: 22px; }
+}
+
+/* ---------- Meal prep photo strip ---------- */
+.strip { position: relative; background: var(--cream); padding: 12vh 0; overflow: hidden; display: grid; gap: 18px; }
+.strip__row { display: flex; width: max-content; }
+.strip__set { display: flex; gap: 18px; padding-right: 18px; list-style: none; margin: 0; }
+.strip__set li { flex: 0 0 auto; }
+.strip__set img { display: block; height: clamp(180px, 30vh, 320px); width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.strip__row--left  { animation: strip-left 70s linear infinite; }
+.strip__row--right { animation: strip-left 70s linear infinite reverse; }
+@keyframes strip-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .strip__row { animation: none; } }
+@media (max-width: 760px) {
+  .strip { padding: calc(2 * var(--m, 22px)) 0; gap: 12px; }
+  .strip__set { gap: 12px; padding-right: 12px; }
+  .strip__set img { height: 150px; border-radius: 14px; }
+}
+
+/* ---------- Testimonials: drag to see more, next one peeks on the right ---------- */
+.quotes { width: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.quotes.is-dragging { cursor: grabbing; }
+.quotes__track { display: flex; gap: 8vw; will-change: transform; }
+.quotes__track.is-snapping { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.quotes__item { flex: 0 0 min(19ch, 62vw); font-size: clamp(34px, 4.8vw, 82px); margin: 0; }
+.quotes__item blockquote { font-size: 1em; max-width: none; }
+.quotes__item figcaption { font-size: 18px; }
+@media (max-width: 760px) {
+  .quotes__track { gap: calc(2 * var(--m, 22px)); }
+  .quotes__item { flex-basis: 78vw; }
+}

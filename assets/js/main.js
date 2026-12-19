@@ -138,6 +138,39 @@
   window.addEventListener('resize', fitFooter);
   window.addEventListener('load', fitFooter);
 
+
+  // ---- Testimonials: drag (mouse, touch, pen) and snap to the nearest one
+  document.querySelectorAll('[data-drag]').forEach(box => {
+    const track = box.querySelector('.quotes__track');
+    const items = [...track.children];
+    let x = 0, start = 0, base = 0, down = false, moved = false;
+    const stops = () => items.map(it => -(it.offsetLeft - items[0].offsetLeft));
+    const set = v => { x = v; track.style.transform = `translate3d(${v}px,0,0)`; };
+    const snap = () => {
+      const s = stops(); let best = s[0];
+      s.forEach(v => { if (Math.abs(v - x) < Math.abs(best - x)) best = v; });
+      track.classList.add('is-snapping'); set(best);
+    };
+    track.addEventListener('transitionend', () => track.classList.remove('is-snapping'));
+    box.addEventListener('pointerdown', e => {
+      down = true; moved = false; start = e.clientX; base = x;
+      track.classList.remove('is-snapping'); box.classList.add('is-dragging');
+      box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - start; if (Math.abs(dx) > 3) moved = true;
+      const s = stops(), min = s[s.length - 1];
+      let v = base + dx;
+      if (v > 0) v = v * 0.3; else if (v < min) v = min + (v - min) * 0.3;
+      set(v);
+    });
+    const up = () => { if (!down) return; down = false; box.classList.remove('is-dragging'); snap(); };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    box.addEventListener('dragstart', e => e.preventDefault());
+    window.addEventListener('resize', snap);
+  });
+
   // ---- ju.st-style section transitions (see style.css "Round 5")
   const fxPanels = [...document.querySelectorAll('.panel--photo, .panel--food, .panel--color')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
