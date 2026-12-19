@@ -651,3 +651,45 @@ svg.arrow, svg.arrow-down {
 .strip__word { font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 600; font-size: clamp(42px, 6.2vw, 108px); line-height: 1; letter-spacing: -0.035em; color: var(--wine); padding: 0 .35em; }
 .strip__dot { flex: 0 0 auto; width: .5em; height: .5em; font-size: clamp(28px, 3vw, 54px); border-radius: 50%; background: var(--yellow); }
 @media (max-width: 760px) { .strip__marquee { padding: 13px 0 19px; } }
+/* mobile: logo on the left, menu icon on the right; service kickers sit mid-height, away from the logo */
+@media (max-width: 800px) {
+  .rail { flex-direction: row-reverse; }
+  .panel--full > .panel__kicker { margin-top: auto; margin-bottom: auto; }
+}
+@media (max-width: 760px) {
+  /* footer doodles always on one line; they shrink on very narrow phones */
+  .doodle-row { flex-wrap: nowrap; }
+  .doodle-row .doodle { --s: min(34px, calc((100vw - 44px - 72px) / 7)); flex: 0 0 auto; }
+  /* footer logo centred and closer to "Eating well, that easy." */
+  .footer__logo { margin: 0 auto; }
+}
+/* mobile menu icon on the right: short bar aligned to the right edge */
+@media (max-width: 800px) {
+  .rail__menu span:last-child { right: 0; left: 10px; }
+  .rail__menu:hover span:last-child { left: 0; }
+}
+/* mobile About: Barb's photo right after the headline */
+@media (max-width: 800px) {
+  .panel--split#about { display: flex; flex-direction: column; gap: 0; padding-bottom: calc(2 * var(--m)); }
+  #about .split__text { display: contents; }
+  #about .split__text > :not(.doodle) { margin-left: var(--m); margin-right: var(--m); }
+  #about .dd-f { order: 1; margin: 44px 22px 0; }
+  #about .statement__eyebrow { order: 1; margin-top: var(--m); }
+  #about .split__title { order: 2; margin-top: var(--m); }
+  #about .split__img { order: 3; margin-top: var(--m); }
+  #about .split__text > p:not(.statement__eyebrow), #about .link-arrow { order: 4; }
+  #about .split__title + p { margin-top: var(--m); }
+  #about .split__text p:not(.statement__eyebrow) + p { margin-top: 1em; }
+  #about .link-arrow { margin-top: var(--m); align-self: flex-start; }
+}
+/* mobile hero: the plate fills the space between the intro line and the logo on every phone height */
+@media (max-width: 760px) {
+  .food--steak {
+    --lg: clamp(100px, 17svh, 170px);
+    --bt: 140px;
+    --bh: calc(100svh - 44px - 92px - 28px - var(--lg) * 0.88 - 12px - var(--bt));
+    --pw: min(140vw, calc(var(--bh) * 1.7));
+  }
+  .food--steak .food { width: var(--pw); top: calc(var(--bt) + (var(--bh) - var(--pw) / 1.5) / 2); right: calc((100vw - var(--pw)) * 0.5 - var(--pw) * 0.12); }
+  .food--steak .hero__logo { width: var(--lg); }
+}
