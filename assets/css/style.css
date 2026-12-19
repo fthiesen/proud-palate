@@ -587,3 +587,15 @@ svg.arrow, svg.arrow-down {
 }
 .quotes__next { padding-right: 0; }
 @media (min-width: 761px) { .quotes__item blockquote { font-size: .72em; } }
+/* clip only the sliding track, so the arrow's hover nudge is never cut off */
+.quotes { overflow: visible; }
+.quotes__window { overflow: hidden; }
+/* testimonials band no longer full screen */
+.panel--yellow { min-height: 0; padding-top: 14vh; padding-bottom: 14vh; }
+.panel--yellow .dd-d { top: 3vh; }
+.panel--yellow .dd-e { bottom: 5vh; }
+@media (max-width: 760px) { .panel--yellow { padding-top: 120px; padding-bottom: 120px; } }
+.panel--yellow .dd-d { --s: 100px; top: 3vh; right: auto; left: 50%; }
+.panel--yellow .dd-e { bottom: 4vh; right: 10vw; }
+@media (max-width: 760px) { .panel--yellow .dd-d { --s: 64px; left: auto; right: 22px; top: 40px; } .panel--yellow .dd-e { bottom: 30px; right: 22px; } }
+@media (max-width: 760px) { .panel--yellow .dd-d { top: 76px; } .panel--yellow { padding-top: 150px; } }
