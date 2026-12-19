@@ -811,3 +811,16 @@ svg.arrow, svg.arrow-down {
   /* white plate on a white panel: no blend mode needed (blending is costly while scrolling on phones) */
   .food--steak .food { mix-blend-mode: normal; }
 }
+/* phones (round 11): intro line + plate are one group, with the same gap above it (to the logo) and below it (to the headline).
+   Logo bottom = 95px; headline top = 100svh - 44px - 1.9 x headline size; plate drawn part = 0.544 x its width. */
+@media (max-width: 760px) {
+  .food--steak {
+    --L: 95px;
+    --T: calc(100svh - 44px - 1.9 * clamp(38px, 10.6vw, 54px));
+    --A: calc(var(--T) - var(--L));
+    --pw: min(205vw, calc((var(--A) - var(--kh) - var(--mg) - 48px) / 0.544));
+    --G: calc((var(--A) - var(--kh) - var(--mg) - var(--pw) * 0.544) / 2);
+  }
+  .food--steak > .panel__kicker { top: calc(var(--L) + var(--G)); }
+  .food--steak .food { top: calc(var(--L) + var(--G) + var(--kh) + var(--mg) - var(--pw) / 1.5 * 0.124); }
+}
