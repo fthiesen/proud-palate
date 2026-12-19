@@ -81,6 +81,28 @@
     h.appendChild(railLogo.querySelector('.pp-logo').cloneNode(true));
     heroKicker.after(h);
   }
+  // desktop: centre the hero logo in the white space between the left texts and the plate
+  const PLATE = [1,1,1,.3594,.2676,.2155,.1803,.1576,.1413,.1263,.1243,.1283,.1315,.1413,.1576,.1823,.2155,.2617,.3281,1,1];
+  const placeHeroLogo = () => {
+    const lg = hero && hero.querySelector('.hero__logo'); if (!lg) return;
+    if (window.innerWidth <= 760) { lg.classList.remove('is-placed'); lg.style.left = lg.style.top = lg.style.width = ''; return; }
+    const hr = hero.getBoundingClientRect(), k = heroKicker.getBoundingClientRect(), tt = hero.querySelector('.panel__title').getBoundingClientRect();
+    const img = hero.querySelector('.food').getBoundingClientRect(), r = hero.style.getPropertyValue('--r') ? 0 : 0;
+    lg.classList.add('is-placed'); lg.style.width = '';
+    const w0 = lg.offsetWidth, h0 = lg.offsetHeight;
+    const cy = (k.bottom + tt.top) / 2;                       // vertical centre of the gap
+    const yr = Math.min(1, Math.max(0, (cy - img.top) / img.height)) * (PLATE.length - 1);
+    const i = Math.floor(yr), f = yr - i, a = PLATE[i], b = PLATE[Math.min(i + 1, PLATE.length - 1)];
+    const frac = (a === 1 || b === 1) ? Math.min(a, b) : a + (b - a) * f;
+    const plateLeft = img.left + frac * img.width;
+    const space = plateLeft - k.left;
+    const w = Math.min(w0, space * 0.8);
+    lg.style.width = w + 'px';
+    const h = h0 * (w / w0);
+    lg.style.left = (k.left - hr.left + (space - w) / 2) + 'px';
+    lg.style.top = (cy - hr.top - h / 2) + 'px';
+  };
+  if (hero) { window.addEventListener('resize', placeHeroLogo); window.addEventListener('load', placeHeroLogo); document.fonts && document.fonts.ready.then(placeHeroLogo); placeHeroLogo(); }
   document.querySelectorAll('.pp-logo').forEach(svg => {
     if (!svg.closest('.footer__logo')) requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));

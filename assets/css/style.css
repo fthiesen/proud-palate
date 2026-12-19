@@ -620,3 +620,6 @@ svg.arrow, svg.arrow-down {
 .hero__logo .pp-logo { width: 100%; height: auto; display: block; overflow: visible; }
 @media (max-width: 760px) { .hero__logo { width: 150px; } }
 @media (max-width: 760px) { .hero__logo { width: 130px; margin-top: auto; margin-bottom: 28px; } }
+/* desktop: hero logo placed by JS in the white space; pinned while the next section slides over it */
+.hero__logo.is-placed { position: absolute; margin: 0; }
+.fx > .hero__logo { translate: 0 calc(var(--r) * -1px); }
