@@ -153,7 +153,8 @@
       if (!btn || getComputedStyle(btn).position !== 'absolute') return;
       const a = items[0], gap = items[1].offsetLeft - a.offsetLeft - a.offsetWidth;
       btn.style.left = (a.offsetWidth + gap / 2 - btn.offsetWidth / 2) + 'px';
-      btn.style.top = (a.offsetTop + a.offsetHeight / 2 - btn.offsetHeight / 2) + 'px';
+      const q = a.querySelector('blockquote'), lh = parseFloat(getComputedStyle(q).lineHeight) || 40;
+      btn.style.top = (a.offsetTop + q.offsetTop + lh / 2 - btn.offsetHeight / 2) + 'px';
     };
     const restart = () => { clearInterval(timer); if (!still && seen) timer = setInterval(() => { if (!down) go(idx + 1); }, 6000); };
     track.addEventListener('transitionend', () => track.classList.remove('is-snapping'));
