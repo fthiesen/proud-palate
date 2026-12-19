@@ -774,3 +774,5 @@ svg.arrow, svg.arrow-down {
 }
 /* phones: the close X sits exactly where the menu button is (top-right) */
 @media (max-width: 760px) { .menu__close { left: auto; right: 22px; top: 18px; } }
+/* phones: lemon > "Meet Chef Barb" gap = "Meet Chef Barb" > headline gap */
+@media (max-width: 760px) { #about .statement__eyebrow { margin-top: 7px; } }
