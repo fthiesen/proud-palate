@@ -523,3 +523,4 @@ main { margin-left: 0; }
   .quotes__track { gap: calc(2 * var(--m, 22px)); }
   .quotes__item { flex-basis: 78vw; }
 }
+.split__img--barb { object-position: 50% 30%; }
