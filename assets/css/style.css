@@ -599,3 +599,5 @@ svg.arrow, svg.arrow-down {
 .panel--yellow .dd-e { bottom: 4vh; right: 10vw; }
 @media (max-width: 760px) { .panel--yellow .dd-d { --s: 64px; left: auto; right: 22px; top: 40px; } .panel--yellow .dd-e { bottom: 30px; right: 22px; } }
 @media (max-width: 760px) { .panel--yellow .dd-d { top: 76px; } .panel--yellow { padding-top: 150px; } }
+.panel--yellow { min-height: 82vh; min-height: 82svh; }
+@media (max-width: 760px) { .panel--yellow { min-height: 0; } }
