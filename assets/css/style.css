@@ -571,3 +571,9 @@ svg.arrow, svg.arrow-down {
 .contact__form input, .contact__form textarea { width: 100%; min-width: 0; }
 .dd-h { top: auto; bottom: 14vh; }
 @media (max-width: 760px) { .contact__form { grid-template-columns: minmax(0, 1fr); } }
+.contact__intro { margin-top: 4vh; max-width: 34ch; font-size: 19px; line-height: 1.5; color: var(--cream); }
+@media (max-width: 760px) { .contact__intro { margin-top: var(--m, 22px); font-size: 17px; } }
+/* gallery: soft vignette on each photo (overlay only, the photo itself is untouched) */
+.strip__set li { position: relative; }
+.strip__set li::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(26,6,16,.38) 100%); }
