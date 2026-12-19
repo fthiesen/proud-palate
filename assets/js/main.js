@@ -281,6 +281,7 @@
   // ---- ju.st-style section transitions (see style.css "Round 5")
   const fxPanels = [...document.querySelectorAll('.panel--photo, .panel--food, .panel--color')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phoneFx = window.matchMedia('(max-width: 760px)');
   let fxQueued = false;
   const fxUpdate = () => {
     fxQueued = false;
@@ -294,7 +295,9 @@
       const r = Math.max(-h, Math.min(vh, top));            // >0 entering from below, <0 leaving at the top
       p.style.setProperty('--r', r.toFixed(1));
       const enter = r > 0 ? r / vh : 0;                     // 1 → 0 while it comes in
-      p.style.setProperty('--o', (1 - 0.75 * Math.min(1, enter * 1.4)).toFixed(3));
+      // phones: text starts readable (55%) and is fully opaque once the panel is about two-thirds in
+      const o = phoneFx.matches ? 1 - 0.45 * Math.min(1, Math.max(0, (enter - 0.35) / 0.5)) : 1 - 0.75 * Math.min(1, enter * 1.4);
+      p.style.setProperty('--o', o.toFixed(3));
     });
   };
   const fxQueue = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(fxUpdate); } };
