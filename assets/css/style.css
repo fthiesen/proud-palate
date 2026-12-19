@@ -693,3 +693,14 @@ svg.arrow, svg.arrow-down {
   .food--steak .food { width: var(--pw); top: calc(var(--bt) + (var(--bh) - var(--pw) / 1.5) / 2); right: calc((100vw - var(--pw)) * 0.5 - var(--pw) * 0.12); }
   .food--steak .hero__logo { width: var(--lg); }
 }
+/* mobile hero (round 9): logo animates in the top-left corner (rail), menu top-right,
+   then the intro line, the steak big in the centre, and the headline at the bottom */
+@media (max-width: 760px) {
+  .hero__logo { display: none !important; }
+  .food--steak {
+    --bt: 132px;
+    --bh: calc(100svh - 44px - 92px - 16px - var(--bt));
+    --pw: min(185vw, calc(var(--bh) * 1.75));
+  }
+  .food--steak .food { width: var(--pw); top: calc(var(--bt) + (var(--bh) - var(--pw) / 1.5) / 2); right: calc((100vw - var(--pw)) / 2); }
+}
