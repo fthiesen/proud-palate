@@ -65,8 +65,24 @@
     });
   };
   const play = svg => { const now = performance.now(); if (!svg.getBoundingClientRect().width) return; if (svg._pp && now - svg._pp < 4000) return; svg._pp = now; svg.classList.remove('pp-run'); void svg.getBoundingClientRect(); svg.classList.add('pp-run'); animateLetters(svg); };
+  // ---- Big logo in the footer (copy of the rail logo); the small rail logo fades out there
+  const footBottom = document.querySelector('.footer__bottom');
+  if (footBottom && railLogo && !footBottom.querySelector('.footer__logo')) {
+    const wrap = document.createElement('a');
+    wrap.className = 'footer__logo'; wrap.href = '#top'; wrap.setAttribute('aria-label', 'Proud Palate, back to top');
+    wrap.appendChild(railLogo.querySelector('.pp-logo').cloneNode(true));
+    footBottom.appendChild(wrap);
+  }
+  const hero = document.getElementById('top');
+  const heroKicker = hero && hero.querySelector('.panel__kicker');
+  if (heroKicker && railLogo && !hero.querySelector('.hero__logo')) {
+    const h = document.createElement('a');
+    h.className = 'hero__logo'; h.href = '#meal-prep'; h.setAttribute('aria-label', 'Proud Palate');
+    h.appendChild(railLogo.querySelector('.pp-logo').cloneNode(true));
+    heroKicker.after(h);
+  }
   document.querySelectorAll('.pp-logo').forEach(svg => {
-    requestAnimationFrame(() => play(svg));
+    if (!svg.closest('.footer__logo')) requestAnimationFrame(() => play(svg));
     svg.parentElement.addEventListener('mouseenter', () => play(svg));
   });
 
@@ -77,7 +93,7 @@
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     play(menu.querySelector('.pp-logo'));
-    setTimeout(() => menu.querySelector('input').focus({ preventScroll: true }), 300);
+    setTimeout(() => { const f = menu.querySelector('.menu__nav a'); if (f) f.focus({ preventScroll: true }); }, 300);
   };
   const close = () => {
     menu.classList.remove('is-open');
@@ -215,6 +231,24 @@
     const ask = () => { if (!q) { q = true; requestAnimationFrame(run); } };
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask); window.addEventListener('load', ask); run();
+  }
+
+  // fade the rail logo out while the footer (with its big logo) is on screen; play the big logo once
+  const footEl = document.querySelector('.footer'), footLogo = document.querySelector('.footer__logo .pp-logo');
+  if (footEl && railLogo) {
+    let played = false;
+    let inFoot = false, inHero = true;
+    const sync = () => railLogo.classList.toggle('is-hidden', inFoot || inHero);
+    // the footer is fixed underneath (reveal), so judge by how far the page has scrolled
+    const footCheck = () => {
+      const fh = footEl.offsetHeight, end = document.documentElement.scrollHeight;
+      inFoot = window.scrollY + window.innerHeight > end - fh * 0.65; sync();
+      if (inFoot && footLogo && !played) { played = true; play(footLogo); }
+    };
+    window.addEventListener('scroll', footCheck, { passive: true }); window.addEventListener('resize', footCheck);
+    // the big hero logo covers the start; the small rail logo fades in from the 2nd section
+    if (hero) new IntersectionObserver(([en]) => { inHero = en.intersectionRatio > 0.5; sync(); }, { threshold: [0, 0.5, 1] }).observe(hero);
+    footCheck();
   }
 
   // ---- ju.st-style section transitions (see style.css "Round 5")
