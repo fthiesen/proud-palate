@@ -529,11 +529,11 @@ main { margin-left: 0; }
 /* one row, no margin, 1px between photos, same height the two rows had */
 .strip { padding: 0; gap: 0; }
 .strip__set { gap: 1px; padding-right: 1px; }
-.strip__set img { height: calc(60vh + 54px); max-height: 760px; }
+.strip__set img { height: calc(40vh + 36px); max-height: 507px; }
 @media (max-width: 760px) {
   .strip { padding: 0; }
   .strip__set { gap: 1px; padding-right: 1px; }
-  .strip__set img { height: 336px; }
+  .strip__set img { height: 224px; }
 }
 /* testimonials: smaller type for balanced breaks, white arrow centred, pan higher */
 .quotes__item { flex-basis: min(22ch, 62vw); font-size: clamp(30px, 3.7vw, 64px); }
@@ -627,8 +627,8 @@ svg.arrow, svg.arrow-down {
 .hero__logo:not(.is-on) { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .food--steak .food { animation: hero-plate 1.3s cubic-bezier(.2,.7,.2,1) both; }
-  .food--steak .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) both; }
-  .food--steak .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) both; }
+  .food--steak .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) backwards; }
+  .food--steak .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) backwards; }
   .food--steak .panel__title .arrow { animation: hero-arrow .7s 1.9s cubic-bezier(.2,.7,.2,1) both; }
 }
 @keyframes hero-plate { from { transform: translateX(14vw) rotate(10deg); filter: opacity(0); } to { transform: none; filter: none; } }
@@ -643,3 +643,4 @@ svg.arrow, svg.arrow-down {
 .quotes__stars { gap: 8px; }
 .quotes__stars svg { width: 30px; height: 30px; }
 @media (max-width: 760px) { .quotes__stars svg { width: 24px; height: 24px; } }
+.contact__intro { max-width: 26em; }
