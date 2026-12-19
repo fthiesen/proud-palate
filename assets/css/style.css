@@ -469,7 +469,8 @@ main { margin-left: 0; }
 /* On wine / dark backgrounds the logo is inverted: PROUD PALATE in white, dash, plate and PERSONAL CHEF in yellow */
 .rail__logo.on-dark { color: #fff; }
 .on-dark .pp-logo { --pp-accent: var(--yellow); }
-.pp-logo .pp-dash, .pp-logo .pp-tag { fill: var(--pp-accent); }
+.pp-logo .pp-dash { fill: var(--pp-accent); }
+.pp-logo .pp-tag { fill: currentColor; } /* PERSONAL CHEF in the same colour as PROUD PALATE (trial) */
 .pp-logo .pp-plate { stroke: var(--pp-accent); }
 /* Menu: more air between items; arrows shorter, centred on each word, never touching the next item */
 .menu__nav { gap: .9vh; }
