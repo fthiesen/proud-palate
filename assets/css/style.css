@@ -673,8 +673,8 @@ svg.arrow, svg.arrow-down {
   .panel--split#about { display: flex; flex-direction: column; gap: 0; padding-bottom: calc(2 * var(--m)); }
   #about .split__text { display: contents; }
   #about .split__text > :not(.doodle) { margin-left: var(--m); margin-right: var(--m); }
-  #about .dd-f { order: 1; margin: 44px 22px 0; }
-  #about .statement__eyebrow { order: 1; margin-top: var(--m); }
+  #about .dd-f { position: absolute; top: 40px; right: 22px; margin: 0; --s: 56px; }
+  #about .statement__eyebrow { order: 1; margin-top: 44px; }
   #about .split__title { order: 2; margin-top: var(--m); }
   #about .split__img { order: 3; margin-top: var(--m); }
   #about .split__text > p:not(.statement__eyebrow), #about .link-arrow { order: 4; }
@@ -708,3 +708,30 @@ svg.arrow, svg.arrow-down {
 @media (max-width: 760px) {
   .panel--full::after { background: linear-gradient(180deg, rgba(26,6,16,.35) 0%, rgba(26,6,16,0) 22%, rgba(26,6,16,0) 40%, rgba(26,6,16,.72) 72%, rgba(26,6,16,.8) 100%); }
 }
+/* About: tighter eyebrow > headline on phones; compact "Book a free consultation" */
+.link-arrow { line-height: 1.15; }
+@media (max-width: 800px) {
+  #about .split__title { margin-top: 0; }
+}
+/* phones: footer gets more room on top; big footer logo spaced like logo > divider; menu arrows keep a minimum gap from the words */
+@media (max-width: 760px) {
+  .footer { padding-top: calc(2 * var(--m)); }
+  .footer__logo { margin-top: 20px; }
+  .menu__nav a { font-size: clamp(28px, 9vw, 52px); }
+  .menu__nav .arrow-down { flex: 0 0 auto; margin-left: max(.35em, 16px); }
+}
+/* mobile hero (round 10): bigger logo on the hero, intro line sits right above the plate */
+@media (max-width: 760px) {
+  .rail__logo { transition: opacity .5s ease, width .45s ease; }
+  .rail__logo.is-big { width: 88px; }
+  .food--steak {
+    --bt: 118px;
+    --kh: 58px;
+    --bh: calc(100svh - 44px - 92px - 16px - var(--bt) - var(--kh));
+    --pw: min(185vw, calc(var(--bh) * 1.75));
+    --gap: calc((var(--bh) - var(--pw) / 1.5) / 2);
+  }
+  .food--steak .food { top: calc(var(--bt) + var(--kh) + var(--gap)); }
+  .food--steak > .panel__kicker { position: absolute; left: var(--m); right: var(--m); top: calc(var(--bt) + var(--gap) + var(--pw) / 1.5 * 0.06); margin: 0; }
+}
+@media (max-width: 760px) { .food--steak > .panel__title { margin-top: auto; } }

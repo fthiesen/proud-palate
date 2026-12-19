@@ -265,7 +265,7 @@
     let played = false;
     let inFoot = false, inHero = true;
     const mob = window.matchMedia('(max-width: 760px)');   // phones: the small logo stays top-left on the hero too
-    const sync = () => railLogo.classList.toggle('is-hidden', inFoot || (inHero && !mob.matches));
+    const sync = () => { railLogo.classList.toggle('is-hidden', inFoot || (inHero && !mob.matches)); railLogo.classList.toggle('is-big', inHero && mob.matches); };
     // the footer is fixed underneath (reveal), so judge by how far the page has scrolled
     const footCheck = () => {
       const fh = footEl.offsetHeight, end = document.documentElement.scrollHeight;
