@@ -548,7 +548,7 @@ main { margin-left: 0; }
 .quotes__track { align-items: flex-start; }
 .split__img--barb { object-position: 50% 0; }
 /* testimonials alternate wine / white */
-.quotes__item:nth-child(even) { color: #fff; }
+.quotes__item:nth-child(even) { color: var(--wine-bright); }
 /* menu arrows point right; on hover the item's arrow turns down */
 .menu__nav .arrow-down { transform: rotate(-90deg); margin-left: .35em; }
 .menu__nav a:hover .arrow-down, .menu__nav a:focus-visible .arrow-down { transform: rotate(0deg); }
