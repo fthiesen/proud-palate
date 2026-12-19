@@ -288,7 +288,8 @@
     const vh = window.innerHeight;
     fxPanels.forEach(p => {
       const h = p.offsetHeight;
-      const ok = !reduceMotion && h <= vh * 1.08;
+      // phones: a panel shorter than the screen (testimonials) scrolls normally, so its content shows as soon as it enters
+      const ok = !reduceMotion && h <= vh * 1.08 && !(phoneFx.matches && h < vh * 0.9);
       p.classList.toggle('fx', ok);
       if (!ok) return;
       const top = p.getBoundingClientRect().top;
@@ -307,6 +308,6 @@
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-in'); });
-  }, { threshold: 0.35 });
+  }, { threshold: phoneFx.matches ? 0.12 : 0.35 });
   document.querySelectorAll('.panel').forEach(p => io.observe(p));
 })();
