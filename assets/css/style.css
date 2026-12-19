@@ -761,3 +761,16 @@ svg.arrow, svg.arrow-down {
 @media (max-width: 760px) {
   .fx.panel--yellow > .quote, .fx.panel--yellow > .doodle { translate: 0 calc(var(--r) * -0.3px); }
 }
+/* phones: keep at least 24px between the intro line and the plate; the plate shrinks on short screens.
+   The steak's visible part is 12.4%-94% of the image height (0.544 x width). */
+@media (max-width: 760px) {
+  .food--steak {
+    --kh: 48px; --mg: 24px;
+    --bh: calc(100svh - 44px - 92px - 16px - var(--bt) - var(--kh) - var(--mg));
+    --pw: min(205vw, calc(var(--bh) / 0.544));
+  }
+  .food--steak > .panel__kicker { top: var(--bt); }
+  .food--steak .food { top: calc(var(--bt) + var(--kh) + var(--mg) - var(--pw) / 1.5 * 0.124 + (var(--bh) - var(--pw) * 0.544) / 2); }
+}
+/* phones: the close X sits exactly where the menu button is (top-right) */
+@media (max-width: 760px) { .menu__close { left: auto; right: 22px; top: 18px; } }
