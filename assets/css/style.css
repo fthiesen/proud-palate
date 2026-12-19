@@ -561,6 +561,6 @@ svg.arrow, svg.arrow-down {
 /* menu heading: same look as the old search field, just the word MENU */
 .menu__label {
   font-family: var(--display); font-variation-settings: "wdth" 125; font-weight: 500;
-  font-size: 22px; color: var(--wine); padding: 8px 0; letter-spacing: .02em;
+  font-size: 22px; color: var(--wine); padding: 8px 0; line-height: normal; opacity: .8;
 }
 .menu__nav .arrow-down { margin-right: .3em; }
