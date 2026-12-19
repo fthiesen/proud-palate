@@ -832,3 +832,8 @@ svg.arrow, svg.arrow-down {
     --G: calc((var(--A) - var(--kh) - var(--mg) - var(--pw) * 0.521) / 1.75);
   }
 }
+/* phones: How it works pasta and testimonials pan doodles on the left */
+@media (max-width: 760px) {
+  .dd-a, .panel--yellow .dd-d { left: 22px; right: auto; }
+}
+@media (max-width: 760px) { .panel.panel--yellow .dd-d { top: 22px; } }
