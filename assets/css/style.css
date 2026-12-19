@@ -434,7 +434,7 @@ main { margin-left: 0; }
     linear-gradient(90deg, rgba(26,6,16,.62) 0%, rgba(26,6,16,.35) 38%, rgba(26,6,16,0) 65%),
     linear-gradient(180deg, rgba(26,6,16,.30) 0%, rgba(26,6,16,0) 28%, rgba(26,6,16,0) 55%, rgba(26,6,16,.55) 100%);
 }
-.photo--dinner .panel__bg { object-position: 50% 62%; }
+.photo--dinner .panel__bg { object-position: 50% 50%; }
 .photo--board .panel__bg { object-position: 50% 50%; }
 @media (max-width: 760px) {
   .panel--full .panel__title { font-size: clamp(38px, 10.6vw, 54px); text-wrap: balance; }
@@ -647,7 +647,7 @@ svg.arrow, svg.arrow-down {
 /* How it works: text a little smaller */
 .statement__text { font-size: clamp(30px, 3.9vw, 66px); }
 /* meal prep strip: big "Meal prep" marquee above the photos, runs opposite to them */
-.strip__marquee { align-items: center; gap: 0; padding: 4vh 0 3vh; white-space: nowrap; }
-.strip__word { font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 600; font-size: clamp(56px, 8.5vw, 150px); line-height: 1; letter-spacing: -0.035em; color: var(--wine); padding: 0 .35em; }
+.strip__marquee { align-items: center; gap: 0; padding: calc(2.6vh - 0.04em) 0 calc(2.6vh + 0.04em); font-size: clamp(42px, 6.2vw, 108px); white-space: nowrap; }
+.strip__word { font-family: var(--display); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 600; font-size: clamp(42px, 6.2vw, 108px); line-height: 1; letter-spacing: -0.035em; color: var(--wine); padding: 0 .35em; }
 .strip__dot { flex: 0 0 auto; width: .5em; height: .5em; font-size: clamp(28px, 3vw, 54px); border-radius: 50%; background: var(--yellow); }
-@media (max-width: 760px) { .strip__marquee { padding: 22px 0 16px; } }
+@media (max-width: 760px) { .strip__marquee { padding: 13px 0 19px; } }
