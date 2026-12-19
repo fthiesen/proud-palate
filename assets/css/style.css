@@ -640,3 +640,6 @@ svg.arrow, svg.arrow-down {
 .quotes__stars { display: flex; gap: 6px; margin: 0 0 2.2vh; line-height: 0; }
 .quotes__stars svg { width: 20px; height: 20px; fill: #fff; }
 @media (max-width: 760px) { .quotes__stars svg { width: 18px; height: 18px; } .quotes__stars { margin-bottom: 14px; } }
+.quotes__stars { gap: 8px; }
+.quotes__stars svg { width: 30px; height: 30px; }
+@media (max-width: 760px) { .quotes__stars svg { width: 24px; height: 24px; } }
