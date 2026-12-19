@@ -470,7 +470,7 @@ main { margin-left: 0; }
 .rail__logo.on-dark { color: #fff; }
 .on-dark .pp-logo { --pp-accent: var(--yellow); }
 .pp-logo .pp-dash { fill: var(--pp-accent); }
-.pp-logo .pp-tag { fill: currentColor; } /* PERSONAL CHEF in the same colour as PROUD PALATE (trial) */
+.pp-logo .pp-tag { fill: var(--pp-accent); }
 .pp-logo .pp-plate { stroke: var(--pp-accent); }
 /* Menu: more air between items; arrows shorter, centred on each word, never touching the next item */
 .menu__nav { gap: .9vh; }
@@ -478,3 +478,6 @@ main { margin-left: 0; }
 .menu__nav .arrow-down { height: .78em; width: .4em; margin-top: -.06em; }
 .menu__nav a:hover .arrow-down { transform: translateY(.08em); }
 @media (max-width: 760px) { .menu__nav a { font-size: clamp(30px, 8.6vw, 46px); padding: .22em 0; } }
+/* Footer reveal (like ju.st): the footer sits fixed underneath; the page slides up and uncovers it */
+.has-reveal main { position: relative; z-index: 2; background: var(--cream); margin-bottom: var(--foot-h, 0px); box-shadow: 0 30px 60px -30px rgba(26,6,16,.35); }
+.has-reveal .footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; }

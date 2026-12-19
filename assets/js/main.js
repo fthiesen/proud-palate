@@ -124,6 +124,20 @@
   drift();
 
   // ---- Reveal each panel as it comes in
+  // ---- Footer reveal: only when the whole footer fits on screen
+  const footer = document.querySelector('.footer');
+  const fitFooter = () => {
+    document.documentElement.classList.remove('has-reveal');
+    const h = footer.offsetHeight;
+    if (h && h <= window.innerHeight) {
+      document.documentElement.style.setProperty('--foot-h', h + 'px');
+      document.documentElement.classList.add('has-reveal');
+    }
+  };
+  fitFooter();
+  window.addEventListener('resize', fitFooter);
+  window.addEventListener('load', fitFooter);
+
   // ---- ju.st-style section transitions (see style.css "Round 5")
   const fxPanels = [...document.querySelectorAll('.panel--photo, .panel--food, .panel--color')];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
