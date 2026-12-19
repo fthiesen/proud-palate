@@ -265,7 +265,16 @@
     let played = false;
     let inFoot = false, inHero = true;
     const mob = window.matchMedia('(max-width: 760px)');   // phones: the small logo stays top-left on the hero too
-    const sync = () => { railLogo.classList.toggle('is-hidden', inFoot || (inHero && !mob.matches)); railLogo.classList.toggle('is-big', inHero && mob.matches); };
+    const sync = () => { railLogo.classList.toggle('is-hidden', !mob.matches && (inFoot || inHero)); railLogo.classList.toggle('is-big', mob.matches); };
+    // phones: the logo lives on the hero only; the 2nd section slides over it and covers it (clipped from the bottom up)
+    const heroClip = () => {
+      if (!mob.matches || !hero) { railLogo.style.clipPath = ''; railLogo.style.visibility = ''; return; }
+      const lr = railLogo.getBoundingClientRect(), hb = hero.getBoundingClientRect().bottom;
+      const cut = Math.max(0, Math.min(lr.height, lr.bottom - hb));
+      railLogo.style.clipPath = cut > 0 ? `inset(0 0 ${cut.toFixed(1)}px 0)` : '';
+      railLogo.style.visibility = cut >= lr.height ? 'hidden' : '';
+    };
+    window.addEventListener('scroll', heroClip, { passive: true }); window.addEventListener('resize', heroClip); heroClip();
     // the footer is fixed underneath (reveal), so judge by how far the page has scrolled
     const footCheck = () => {
       const fh = footEl.offsetHeight, end = document.documentElement.scrollHeight;
@@ -289,7 +298,7 @@
     fxPanels.forEach(p => {
       const h = p.offsetHeight;
       // phones: a panel shorter than the screen (testimonials) scrolls normally, so its content shows as soon as it enters
-      const ok = !reduceMotion && h <= vh * 1.08 && !(phoneFx.matches && h < vh * 0.9);
+      const ok = !reduceMotion && h <= vh * 1.08;
       p.classList.toggle('fx', ok);
       if (!ok) return;
       const top = p.getBoundingClientRect().top;

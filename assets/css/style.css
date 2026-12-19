@@ -757,3 +757,7 @@ svg.arrow, svg.arrow-down {
 /* phones: steak plate a little bigger */
 @media (max-width: 760px) { .food--steak { --pw: min(205vw, calc(var(--bh) * 1.95)); } }
 @media (max-width: 760px) { .food--steak > .panel__kicker { top: max(var(--bt), calc(var(--bt) + var(--gap) + var(--pw) / 1.5 * 0.06)); } }
+/* phones: testimonials keep the slide-under effect but follow the panel more, so the first review shows sooner */
+@media (max-width: 760px) {
+  .fx.panel--yellow > .quote, .fx.panel--yellow > .doodle { translate: 0 calc(var(--r) * -0.3px); }
+}
