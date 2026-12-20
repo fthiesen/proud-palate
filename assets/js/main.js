@@ -147,23 +147,29 @@
     ticking = false;
     [openBtn, railLogo].forEach(el => { const t = toneAt(el); el.classList.toggle('on-dark', t === 'dark'); el.classList.toggle('on-yellow', t === 'yellow'); });
   };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateTone); } };
+  // one scroll loop for everything: all reads first, then all writes (no layout thrash)
+  const readers = [];
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; const w = readers.map(r => r()); w.forEach(f => f && f()); }); } };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  readers.push(() => { const t = [openBtn, railLogo].map(toneAt); return () => [openBtn, railLogo].forEach((el, i) => { el.classList.toggle('on-dark', t[i] === 'dark'); el.classList.toggle('on-yellow', t[i] === 'yellow'); }); });
   updateTone();
 
   // ---- Doodles drift a little with the scroll
-  const doodles = [...document.querySelectorAll('.panel .doodle')];
-  const drift = () => {
+  // doodles inside pinned panels drift via CSS (scroll-driven); JS only drives the rest
+  const doodles = [...document.querySelectorAll('.panel .doodle')].filter(d => !(document.documentElement.classList.contains('sda') || (window.CSS && CSS.supports('animation-timeline: view()'))) || !d.parentElement.matches('.panel--photo, .panel--food, .panel--color'));
+  const driftRead = () => {
     const vh = innerHeight;
-    doodles.forEach((d, i) => {
+    const v = doodles.map((d, i) => {
       const r = d.parentElement.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > 2 * vh) return null;  // off screen: leave it
       const k = (r.top + r.height / 2 - vh / 2) / vh;      // -1 .. 1 around the middle
-      d.style.setProperty('--py', (k * (i % 2 ? -40 : 40)).toFixed(1) + 'px');
+      return (k * (i % 2 ? -40 : 40)).toFixed(1) + 'px';
     });
+    return () => doodles.forEach((d, i) => { if (v[i] !== null) d.style.setProperty('--py', v[i]); });
   };
-  window.addEventListener('scroll', () => requestAnimationFrame(drift), { passive: true });
-  drift();
+  readers.push(driftRead);
+  driftRead()();
 
   // ---- Reveal each panel as it comes in
   // ---- Footer reveal: only when the whole footer fits on screen
@@ -240,7 +246,14 @@
 
   // ---- Meal prep strip: rows run with the scroll (top row right, bottom row left)
   const strip = document.querySelector('.strip');
-  if (strip) {
+  const sda = window.CSS && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 0% cover 100%');
+  if (sda) document.documentElement.classList.add('sda');
+  if (strip && sda) {
+    // scroll-driven CSS animation runs on the compositor; JS only measures on resize
+    const rows = [...strip.querySelectorAll('.strip__row')];
+    const size = () => rows.forEach(row => row.style.setProperty('--a', Math.min(row.scrollWidth - innerWidth, innerWidth * 0.6).toFixed(0)));
+    size(); window.addEventListener('resize', size); window.addEventListener('load', size);
+  } else if (strip) {
     const rows = [...strip.querySelectorAll('.strip__row')];
     let q = false;
     const run = () => {
@@ -265,14 +278,28 @@
     let played = false;
     let inFoot = false, inHero = true;
     const mob = window.matchMedia('(max-width: 760px)');   // phones: the small logo stays top-left on the hero too
-    const sync = () => { railLogo.classList.toggle('is-hidden', inFoot || (inHero && !mob.matches)); railLogo.classList.toggle('is-big', inHero && mob.matches); };
-    // the footer is fixed underneath (reveal), so judge by how far the page has scrolled
-    const footCheck = () => {
-      const fh = footEl.offsetHeight, end = document.documentElement.scrollHeight;
-      inFoot = window.scrollY + window.innerHeight > end - fh * 0.65; sync();
-      if (inFoot && footLogo && !played) { played = true; play(footLogo); }
+    const sync = () => { railLogo.classList.toggle('is-hidden', !mob.matches && (inFoot || inHero)); railLogo.classList.toggle('is-big', mob.matches); };
+    // phones: the logo lives on the hero only; the 2nd section slides over it and covers it (clipped from the bottom up)
+    let lastCut = -1;
+    const heroClip = () => {
+      if (!mob.matches || !hero) return () => { lastCut = -1; railLogo.style.clipPath = ''; railLogo.style.visibility = ''; };
+      const lr = railLogo.getBoundingClientRect(), hb = hero.getBoundingClientRect().bottom;
+      const cut = Math.round(Math.max(0, Math.min(lr.height, lr.bottom - hb)));
+      if (cut === lastCut) return null;
+      return () => { lastCut = cut; railLogo.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : ''; railLogo.style.visibility = cut >= lr.height ? 'hidden' : ''; };
     };
-    window.addEventListener('scroll', footCheck, { passive: true }); window.addEventListener('resize', footCheck);
+    readers.push(heroClip); heroClip()();
+    // the footer is fixed underneath (reveal), so judge by how far the page has scrolled
+    let fh = 0, end = 0;
+    const measure = () => { fh = footEl.offsetHeight; end = document.documentElement.scrollHeight; };
+    measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
+    const footRead = () => {
+      const now = window.scrollY + window.innerHeight > end - fh * 0.65;
+      if (now === inFoot) return null;
+      return () => { inFoot = now; sync(); if (inFoot && footLogo && !played) { played = true; play(footLogo); } };
+    };
+    const footCheck = () => { const f = footRead(); if (f) f(); else sync(); };
+    readers.push(footRead);
     // the big hero logo covers the start; the small rail logo fades in from the 2nd section
     if (hero) new IntersectionObserver(([en]) => { inHero = en.intersectionRatio > 0.5; sync(); }, { threshold: [0, 0.5, 1] }).observe(hero);
     footCheck();
@@ -289,7 +316,7 @@
     fxPanels.forEach(p => {
       const h = p.offsetHeight;
       // phones: a panel shorter than the screen (testimonials) scrolls normally, so its content shows as soon as it enters
-      const ok = !reduceMotion && h <= vh * 1.08 && !(phoneFx.matches && h < vh * 0.9);
+      const ok = !reduceMotion && h <= vh * 1.08;
       p.classList.toggle('fx', ok);
       if (!ok) return;
       const top = p.getBoundingClientRect().top;
@@ -302,9 +329,20 @@
     });
   };
   const fxQueue = () => { if (!fxQueued) { fxQueued = true; requestAnimationFrame(fxUpdate); } };
-  window.addEventListener('scroll', fxQueue, { passive: true });
-  window.addEventListener('resize', fxQueue);
-  fxUpdate();
+  if (sda) {
+    // modern browsers: the pin/parallax/fade is a CSS scroll-driven animation (smooth, on the compositor);
+    // JS only tells each panel its height on resize
+    const fxSize = () => {
+      const vh = window.innerHeight;
+      const hs = fxPanels.map(p => p.offsetHeight);
+      fxPanels.forEach((p, i) => { const ok = !reduceMotion && hs[i] <= vh * 1.08; p.classList.toggle('fxs', ok); p.style.setProperty('--h', hs[i]); });
+    };
+    fxSize(); window.addEventListener('resize', fxSize); window.addEventListener('load', fxSize);
+  } else {
+    window.addEventListener('scroll', fxQueue, { passive: true });
+    window.addEventListener('resize', fxQueue);
+    fxUpdate();
+  }
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-in'); });

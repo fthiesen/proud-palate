@@ -757,3 +757,111 @@ svg.arrow, svg.arrow-down {
 /* phones: steak plate a little bigger */
 @media (max-width: 760px) { .food--steak { --pw: min(205vw, calc(var(--bh) * 1.95)); } }
 @media (max-width: 760px) { .food--steak > .panel__kicker { top: max(var(--bt), calc(var(--bt) + var(--gap) + var(--pw) / 1.5 * 0.06)); } }
+/* phones: testimonials keep the slide-under effect but follow the panel more, so the first review shows sooner */
+@media (max-width: 760px) {
+  .fx.panel--yellow > .quote, .fx.panel--yellow > .doodle { translate: 0 calc(var(--r) * -0.3px); }
+}
+/* phones: keep at least 24px between the intro line and the plate; the plate shrinks on short screens.
+   The steak's visible part is 12.4%-94% of the image height (0.544 x width). */
+@media (max-width: 760px) {
+  .food--steak {
+    --kh: 48px; --mg: 24px;
+    --bh: calc(100svh - 44px - 92px - 16px - var(--bt) - var(--kh) - var(--mg));
+    --pw: min(205vw, calc(var(--bh) / 0.544));
+  }
+  .food--steak > .panel__kicker { top: var(--bt); }
+  .food--steak .food { top: calc(var(--bt) + var(--kh) + var(--mg) - var(--pw) / 1.5 * 0.124 + (var(--bh) - var(--pw) * 0.544) / 2); }
+}
+/* phones: the close X sits exactly where the menu button is (top-right) */
+@media (max-width: 760px) { .menu__close { left: auto; right: 22px; top: 18px; } }
+/* phones: lemon > "Meet Chef Barb" gap = "Meet Chef Barb" > headline gap */
+@media (max-width: 760px) { #about .statement__eyebrow { margin-top: 7px; } }
+/* ---------- Smooth scroll effects: CSS scroll-driven animations (run on the compositor, no JS per frame).
+   Same maths as the JS version: over the panel's whole pass (cover 0% → 100%) its top goes from
+   +viewport height to −panel height, so "pinned" = translate from −100dvh to +h, half speed = half of that. */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs { view-timeline: --pv block; }
+  .sda .fxs > .panel__kicker, .sda .fxs > .panel__title, .sda .fxs > .statement, .sda .fxs > .quote {
+    transform: none !important; transition: none !important;
+    animation: fx-pin linear both, fx-o linear both;
+    animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%;
+  }
+  .sda .fxs > .doodle, .sda .fxs > .hero__logo { animation: fx-pin linear both; animation-timeline: --pv; animation-range: cover 0% cover 100%; }
+  .sda .fxs > .panel__bg, .sda .fxs > .food { transform: none; transition: none; opacity: 1; animation: fx-half linear both; animation-timeline: --pv; animation-range: cover 0% cover 100%; }
+  .sda .fxs.panel--yellow > .quote { animation-name: fx-pin3, fx-o; }
+  .sda .fxs.panel--yellow > .doodle { animation-name: fx-pin3; }
+  /* hero: keep the intro animations and add the scroll pin on top of them */
+  .sda .fxs.food--steak > .food { animation: hero-plate 1.3s cubic-bezier(.2,.7,.2,1) both, fx-half linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; }
+  .sda .fxs.food--steak > .panel__kicker { animation: hero-up .8s .35s cubic-bezier(.2,.7,.2,1) backwards, fx-pin linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs.food--steak > .panel__title { animation: hero-title 1s .55s cubic-bezier(.2,.7,.2,1) backwards, fx-pin linear both; animation-timeline: auto, --pv; animation-range: normal, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs > .panel__bg, .sda .fxs > .food, .sda .fxs > .panel__title, .sda .fxs > .panel__kicker, .sda .fxs > .quote, .sda .fxs > .statement { will-change: translate, opacity; }
+  /* meal prep strip */
+  .sda .strip { view-timeline: --sv block; }
+  .sda .strip__row { transform: none; will-change: translate; animation: strip-l linear both; animation-timeline: --sv; animation-range: cover 0% cover 100%; }
+  .sda .strip__row--right { animation-name: strip-r; }
+}
+@keyframes fx-pin  { from { translate: 0 -100dvh; } to { translate: 0 calc(var(--h, 800) * 1px); } }
+@keyframes fx-half { from { translate: 0 -50dvh; }  to { translate: 0 calc(var(--h, 800) * .5px); } }
+@keyframes fx-pin3 { from { translate: 0 -30dvh; }  to { translate: 0 calc(var(--h, 800) * .3px); } }
+@keyframes fx-o { 0%, 14% { opacity: .25; } 50%, 100% { opacity: 1; } }
+@keyframes strip-l { from { translate: 0 0; } to { translate: calc(var(--a, 0) * -1px) 0; } }
+@keyframes strip-r { from { translate: calc(var(--a, 0) * -1px) 0; } to { translate: 0 0; } }
+@media (max-width: 760px) {
+  @keyframes fx-o { 0%, 7% { opacity: .55; } 32%, 100% { opacity: 1; } }
+  /* white plate on a white panel: no blend mode needed (blending is costly while scrolling on phones) */
+  .food--steak .food { mix-blend-mode: normal; }
+}
+/* phones (round 11): intro line + plate are one group, with the same gap above it (to the logo) and below it (to the headline).
+   Logo bottom = 95px; headline top = 100svh - 44px - 1.9 x headline size; plate drawn part = 0.544 x its width. */
+@media (max-width: 760px) {
+  .food--steak {
+    --L: 95px;
+    --T: calc(100svh - 44px - 1.9 * clamp(38px, 10.6vw, 54px));
+    --A: calc(var(--T) - var(--L));
+    --pw: min(205vw, calc((var(--A) - var(--kh) - var(--mg) - 48px) / 0.544));
+    --G: calc((var(--A) - var(--kh) - var(--mg) - var(--pw) * 0.544) / 2);
+  }
+  .food--steak > .panel__kicker { top: calc(var(--L) + var(--G)); }
+  .food--steak .food { top: calc(var(--L) + var(--G) + var(--kh) + var(--mg) - var(--pw) / 1.5 * 0.124); }
+}
+/* phones (round 12): measure the plate to its rim (not the shadow: drawn part 12.4%–90.5% = 0.521 x width);
+   the gap below the group is 3/4 of the gap above it */
+@media (max-width: 760px) {
+  .food--steak {
+    --pw: min(205vw, calc((var(--A) - var(--kh) - var(--mg) - 42px) / 0.521));
+    --G: calc((var(--A) - var(--kh) - var(--mg) - var(--pw) * 0.521) / 1.75);
+  }
+}
+/* phones: How it works pasta and testimonials pan doodles on the left */
+@media (max-width: 760px) {
+  .dd-a, .panel--yellow .dd-d { left: 22px; right: auto; }
+}
+@media (max-width: 760px) { .panel.panel--yellow .dd-d { top: 22px; } }
+/* doodles in pinned panels: the scroll drift is part of the CSS scroll animation too (no JS transform on top = no trembling) */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs > .doodle { transform: rotate(var(--rot, 0deg)); transition: none; will-change: translate;
+    animation: fx-pin linear both, fx-drift linear both; animation-timeline: --pv, --pv;
+    animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs > .doodle:nth-of-type(even) { animation-name: fx-pin, fx-drift-r; }
+  .sda .fxs.panel--yellow > .doodle { animation-name: fx-pin3, fx-drift; }
+  .sda .fxs.panel--yellow > .doodle:nth-of-type(even) { animation-name: fx-pin3, fx-drift-r; }
+}
+@keyframes fx-drift   { from { translate: 0 40px; }  to { translate: 0 -40px; } }
+@keyframes fx-drift-r { from { translate: 0 -40px; } to { translate: 0 40px; } }
+.nowrap { white-space: nowrap; }
+/* "Book a free / consultation →": break on phones so the underline is only as wide as the longer line */
+.br-m { display: none; }
+@media (max-width: 760px) { .br-m { display: inline; } }
+/* How it works: icons stay still with the text (no up-and-down drift) */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs:has(> .statement) > .doodle, .sda .fxs:has(> .statement) > .doodle:nth-of-type(even) { animation-name: fx-pin; animation-timeline: --pv; animation-range: cover 0% cover 100%; animation-composition: replace; }
+}
+/* How it works icons: same motion as the testimonials icons */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs:has(> .statement) > .doodle { animation-name: fx-pin3, fx-drift; animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs:has(> .statement) > .doodle:nth-of-type(even) { animation-name: fx-pin3, fx-drift-r; animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+}
+/* How it works = exactly the testimonials effect: text and icons follow the section together (0.3), icons drift gently */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs:has(> .statement) > .statement { animation-name: fx-pin3, fx-o; }
+}
