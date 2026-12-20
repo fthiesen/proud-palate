@@ -856,3 +856,8 @@ svg.arrow, svg.arrow-down {
 @media (prefers-reduced-motion: no-preference) {
   .sda .fxs:has(> .statement) > .doodle, .sda .fxs:has(> .statement) > .doodle:nth-of-type(even) { animation-name: fx-pin; animation-timeline: --pv; animation-range: cover 0% cover 100%; animation-composition: replace; }
 }
+/* How it works icons: same motion as the testimonials icons */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs:has(> .statement) > .doodle { animation-name: fx-pin3, fx-drift; animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs:has(> .statement) > .doodle:nth-of-type(even) { animation-name: fx-pin3, fx-drift-r; animation-timeline: --pv, --pv; animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+}
