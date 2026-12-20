@@ -848,3 +848,4 @@ svg.arrow, svg.arrow-down {
 }
 @keyframes fx-drift   { from { translate: 0 40px; }  to { translate: 0 -40px; } }
 @keyframes fx-drift-r { from { translate: 0 -40px; } to { translate: 0 40px; } }
+.nowrap { white-space: nowrap; }
