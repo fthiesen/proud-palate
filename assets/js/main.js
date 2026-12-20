@@ -156,7 +156,8 @@
   updateTone();
 
   // ---- Doodles drift a little with the scroll
-  const doodles = [...document.querySelectorAll('.panel .doodle')];
+  // doodles inside pinned panels drift via CSS (scroll-driven); JS only drives the rest
+  const doodles = [...document.querySelectorAll('.panel .doodle')].filter(d => !(document.documentElement.classList.contains('sda') || (window.CSS && CSS.supports('animation-timeline: view()'))) || !d.parentElement.matches('.panel--photo, .panel--food, .panel--color'));
   const driftRead = () => {
     const vh = innerHeight;
     const v = doodles.map((d, i) => {

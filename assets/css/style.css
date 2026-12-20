@@ -837,3 +837,14 @@ svg.arrow, svg.arrow-down {
   .dd-a, .panel--yellow .dd-d { left: 22px; right: auto; }
 }
 @media (max-width: 760px) { .panel.panel--yellow .dd-d { top: 22px; } }
+/* doodles in pinned panels: the scroll drift is part of the CSS scroll animation too (no JS transform on top = no trembling) */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs > .doodle { transform: rotate(var(--rot, 0deg)); transition: none; will-change: translate;
+    animation: fx-pin linear both, fx-drift linear both; animation-timeline: --pv, --pv;
+    animation-range: cover 0% cover 100%, cover 0% cover 100%; animation-composition: replace, add; }
+  .sda .fxs > .doodle:nth-of-type(even) { animation-name: fx-pin, fx-drift-r; }
+  .sda .fxs.panel--yellow > .doodle { animation-name: fx-pin3, fx-drift; }
+  .sda .fxs.panel--yellow > .doodle:nth-of-type(even) { animation-name: fx-pin3, fx-drift-r; }
+}
+@keyframes fx-drift   { from { translate: 0 40px; }  to { translate: 0 -40px; } }
+@keyframes fx-drift-r { from { translate: 0 -40px; } to { translate: 0 40px; } }
