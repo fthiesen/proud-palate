@@ -849,3 +849,10 @@ svg.arrow, svg.arrow-down {
 @keyframes fx-drift   { from { translate: 0 40px; }  to { translate: 0 -40px; } }
 @keyframes fx-drift-r { from { translate: 0 -40px; } to { translate: 0 40px; } }
 .nowrap { white-space: nowrap; }
+/* "Book a free / consultation →": break on phones so the underline is only as wide as the longer line */
+.br-m { display: none; }
+@media (max-width: 760px) { .br-m { display: inline; } }
+/* How it works: icons stay still with the text (no up-and-down drift) */
+@media (prefers-reduced-motion: no-preference) {
+  .sda .fxs:has(> .statement) > .doodle, .sda .fxs:has(> .statement) > .doodle:nth-of-type(even) { animation-name: fx-pin; animation-timeline: --pv; animation-range: cover 0% cover 100%; animation-composition: replace; }
+}
